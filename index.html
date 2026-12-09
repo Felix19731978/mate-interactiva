@@ -485,9 +485,28 @@
       if (e.target === modalReglasOro) cerrarReglasOro();
     });
 
+    function cerrarModalNombreSinGuardar() {
+      modalNombre.classList.add("oculto");
+      if (!nombreEstudiante) {
+        displayNombreEstudiante.textContent = "Estudiante";
+      }
+    }
+
+    modalNombre.addEventListener("click", (e) => {
+      if (e.target === modalNombre) cerrarModalNombreSinGuardar();
+    });
+
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !modalReglasOro.classList.contains("oculto")) {
-        cerrarReglasOro();
+      if (e.key === "Escape") {
+        if (!modalNombre.classList.contains("oculto")) {
+          cerrarModalNombreSinGuardar();
+        }
+        if (!modalReglasOro.classList.contains("oculto")) {
+          cerrarReglasOro();
+        }
+        if (!modalAvisoFinal.classList.contains("oculto")) {
+          modalAvisoFinal.classList.add("oculto");
+        }
       }
     });
 
