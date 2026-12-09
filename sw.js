@@ -1,9 +1,10 @@
-const CACHE_NAME = "mate-interactiva-v1";
+const CACHE_NAME = "mate-interactiva-v2";
 const ASSETS = [
   "./",
   "./index.html",
   "./estilos.css",
   "./ejercicios.js",
+  "./ejercicios_extra.js",
   "./manifest.json"
 ];
 

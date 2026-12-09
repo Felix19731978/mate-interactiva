@@ -30,6 +30,147 @@
     </div>
   </div>
 
+  <!-- Modal / Panel Flotante Amplio de LAS REGLAS DE ORO DE LAS MATEMÁTICAS (Oculto por defecto) -->
+  <div id="modalReglasOro" class="modal-overlay oculto" role="dialog" aria-modal="true" aria-labelledby="tituloReglasOro">
+    <div class="tarjeta-modal-reglas">
+      <div class="cabecera-reglas-oro">
+        <div>
+          <span class="chip-reglas">📚 GUÍA DE REFUERZO ACADÉMICO · EGB Y BGU</span>
+          <h2 id="tituloReglasOro">📜 Las Reglas de Oro de las Matemáticas</h2>
+        </div>
+        <button type="button" id="btnCerrarReglasTop" class="btn-cerrar-reglas-top" title="Cerrar / Ocultar reglas">
+          ✖ Cerrar / Ocultar reglas
+        </button>
+      </div>
+
+      <p class="intro-reglas-oro">
+        Para dominar las matemáticas escolares desde la escuela hasta el bachillerato, no hace falta memorizar cientos de fórmulas aisladas, sino entender las <strong>reglas fundamentales</strong> que sostienen todo lo demás.
+      </p>
+
+      <div class="barra-filtro-reglas">
+        <input
+          type="text"
+          id="buscadorReglas"
+          placeholder="🔍 Buscar regla o tema (ej: signos, fracciones, Pitágoras, derivadas, logaritmos)..."
+          autocomplete="off"
+        />
+        <div class="chips-filtro-reglas" id="chipsFiltroReglas">
+          <button type="button" class="chip-filtro activo" data-cat="todas">Todas (8)</button>
+          <button type="button" class="chip-filtro" data-cat="aritmetica">Aritmética</button>
+          <button type="button" class="chip-filtro" data-cat="algebra">Álgebra y Ecuaciones</button>
+          <button type="button" class="chip-filtro" data-cat="geometria">Geometría y Trig.</button>
+          <button type="button" class="chip-filtro" data-cat="bachillerato">Bachillerato (BGU)</button>
+        </div>
+      </div>
+
+      <div class="cuerpo-scroll-reglas" id="contenedorListaReglas">
+        <!-- 1. Jerarquía de operaciones -->
+        <section class="bloque-regla" data-cat="aritmetica algebra">
+          <h3>1. Jerarquía de operaciones (PEMDAS / PAPOMUDAS)</h3>
+          <p>Define el orden obligatorio para resolver cualquier cálculo combinado. Si se altera el orden, cambia el resultado:</p>
+          <ol>
+            <li><strong>Paréntesis y signos de agrupación</strong> (de adentro hacia afuera).</li>
+            <li><strong>Potencias y Raíces.</strong></li>
+            <li><strong>Multiplicaciones y Divisiones</strong> (de izquierda a derecha, tienen el mismo nivel).</li>
+            <li><strong>Sumas y Restas</strong> (de izquierda a derecha, tienen el mismo nivel).</li>
+          </ol>
+          <div class="ejemplo-regla">Ejemplo: 10 + 6 × 3 = 10 + 18 = <strong>28</strong> (nunca sumes 10 + 6 primero).</div>
+        </section>
+
+        <!-- 2. Ley de los signos -->
+        <section class="bloque-regla" data-cat="aritmetica algebra">
+          <h3>2. Ley de los signos (Números enteros)</h3>
+          <p>Es indispensable para trabajar con números positivos y negativos:</p>
+          <ul>
+            <li><strong>En suma y resta:</strong>
+              <ul>
+                <li>Signos iguales se <strong>suman</strong> y conservan su signo: <span class="formula-inline">-3 - 5 = -8</span>.</li>
+                <li>Signos diferentes se <strong>restan</strong> y queda el signo del número mayor: <span class="formula-inline">-7 + 4 = -3</span>.</li>
+              </ul>
+            </li>
+            <li><strong>En multiplicación y división:</strong>
+              <ul>
+                <li>Signos iguales dan <strong>positivo</strong>: <span class="formula-inline">(+) · (+) = +</span> &nbsp;y&nbsp; <span class="formula-inline">(-) · (-) = +</span>.</li>
+                <li>Signos diferentes dan <strong>negativo</strong>: <span class="formula-inline">(+) · (-) = -</span> &nbsp;y&nbsp; <span class="formula-inline">(-) · (+) = -</span>.</li>
+              </ul>
+            </li>
+          </ul>
+        </section>
+
+        <!-- 3. Propiedades de las operaciones -->
+        <section class="bloque-regla" data-cat="aritmetica algebra">
+          <h3>3. Propiedades de las operaciones (Aritmética y Álgebra)</h3>
+          <p>Son las reglas que permiten manipular números y letras sin alterar el valor:</p>
+          <ul>
+            <li><strong>Propiedad distributiva:</strong> El número fuera del paréntesis multiplica a todo lo que está adentro: <span class="formula-inline">a(b + c) = ab + ac</span>. Es la base para factorizar y expandir expresiones.</li>
+            <li><strong>Propiedad conmutativa y asociativa:</strong> El orden o agrupación no altera el resultado en sumas y multiplicaciones (<span class="formula-inline">a + b = b + a</span>), pero <strong>no</strong> aplica en restas ni divisiones.</li>
+            <li><strong>Elemento neutro e inverso:</strong> Sumar <span class="formula-inline">0</span> o multiplicar por <span class="formula-inline">1</span> no cambia el número; todo número tiene un opuesto (<span class="formula-inline">a - a = 0</span>) y un recíproco (<span class="formula-inline">a · 1/a = 1</span>, si <span class="formula-inline">a ≠ 0</span>).</li>
+          </ul>
+        </section>
+
+        <!-- 4. Reglas de las fracciones y proporcionalidad -->
+        <section class="bloque-regla" data-cat="aritmetica">
+          <h3>4. Reglas de las fracciones y proporcionalidad</h3>
+          <ul>
+            <li><strong>Suma y resta de fracciones:</strong> Solo se suman directamente si tienen el <strong>mismo denominador</strong>; si son distintos, se busca un denominador común (m.c.m.).</li>
+            <li><strong>Multiplicación y división:</strong> Se multiplica en línea recta (<span class="formula-inline">a/b · c/d = ac/bd</span>) y se divide multiplicando en cruz (o invirtiendo la segunda fracción).</li>
+            <li><strong>Regla de tres y porcentajes:</strong> Relación directa entre magnitudes proporcionales (<span class="formula-inline">a/b = c/x → x = (b·c)/a</span>). En proporcionalidad inversa, el producto se mantiene constante (<span class="formula-inline">a · b = c · x</span>).</li>
+          </ul>
+        </section>
+
+        <!-- 5. Leyes de los exponentes y radicales -->
+        <section class="bloque-regla" data-cat="algebra bachillerato">
+          <h3>5. Leyes de los exponentes y radicales</h3>
+          <p>Permiten simplificar potencias grandes y expresiones algebraicas:</p>
+          <ul>
+            <li><strong>Multiplicación de igual base:</strong> Se suman exponentes: <span class="formula-inline">xᵃ · xᵇ = xᵃ⁺ᵇ</span>.</li>
+            <li><strong>División de igual base:</strong> Se restan exponentes: <span class="formula-inline">xᵃ / xᵇ = xᵃ⁻ᵇ</span>.</li>
+            <li><strong>Potencia de una potencia:</strong> Se multiplican exponentes: <span class="formula-inline">(xᵃ)ᵇ = xᵃ·ᵇ</span>.</li>
+            <li><strong>Exponente cero, negativo y fraccionario:</strong> Todo número (distinto de cero) elevado a <span class="formula-inline">0</span> es <span class="formula-inline">1</span> (<span class="formula-inline">x⁰ = 1</span>); un exponente negativo invierte la base (<span class="formula-inline">x⁻ᵃ = 1/xᵃ</span>); y un exponente fraccionario es una raíz (<span class="formula-inline">x^(1/n) = ⁿ√x</span>).</li>
+          </ul>
+        </section>
+
+        <!-- 6. Reglas de despeje de ecuaciones -->
+        <section class="bloque-regla" data-cat="algebra">
+          <h3>6. Reglas de despeje de ecuaciones (Principio de balanza)</h3>
+          <p>Una ecuación es una igualdad en equilibrio: <strong>todo lo que haces de un lado del signo igual (=), debes hacerlo exactamente igual del otro lado.</strong></p>
+          <ul>
+            <li>En la práctica, las operaciones pasan al otro lado haciendo su <strong>operación inversa</strong>: lo que suma pasa a restar, lo que multiplica pasa a dividir, y una potencia pasa como raíz.</li>
+            <li><strong>Fórmula General Cuadrática:</strong> Para <span class="formula-inline">ax² + bx + c = 0</span>, las raíces son <span class="formula-inline">x = (-b ± √(b² - 4ac)) / 2a</span>.</li>
+          </ul>
+        </section>
+
+        <!-- 7. Reglas fundamentales de Geometría -->
+        <section class="bloque-regla" data-cat="geometria">
+          <h3>7. Reglas fundamentales de Geometría y Trigonometría</h3>
+          <ul>
+            <li><strong>Suma de ángulos internos:</strong> En cualquier triángulo siempre suman <span class="formula-inline">180°</span>, y en cualquier cuadrilátero suman <span class="formula-inline">360°</span>.</li>
+            <li><strong>Teorema de Pitágoras:</strong> En todo triángulo rectángulo, el cuadrado de la hipotenusa es igual a la suma de los cuadrados de los catetos: <span class="formula-inline">a² + b² = c²</span>.</li>
+            <li><strong>Áreas y Perímetros clave:</strong> Rectángulo <span class="formula-inline">A = b · h</span>; Triángulo <span class="formula-inline">A = (b · h)/2</span>; Círculo <span class="formula-inline">A = π · r²</span> y <span class="formula-inline">P = 2 · π · r</span>.</li>
+            <li><strong>Razones trigonométricas:</strong> <span class="formula-inline">sen(θ) = Opuesto / Hipotenusa</span>, <span class="formula-inline">cos(θ) = Adyacente / Hipotenusa</span>, <span class="formula-inline">tan(θ) = Opuesto / Adyacente</span>, e identidad <span class="formula-inline">sen²θ + cos²θ = 1</span>.</li>
+          </ul>
+        </section>
+
+        <!-- 8. Reglas de Bachillerato (Funciones, Vectores, Logaritmos y Cálculo) -->
+        <section class="bloque-regla" data-cat="bachillerato algebra">
+          <h3>8. Reglas de Bachillerato (Funciones, Logaritmos, Matrices y Cálculo)</h3>
+          <ul>
+            <li><strong>Función Lineal y Cuadrática:</strong> Pendiente <span class="formula-inline">m = (y₂ - y₁)/(x₂ - x₁)</span>. Vértice de parábola: <span class="formula-inline">xᵥ = -b / (2a)</span>.</li>
+            <li><strong>Logaritmos:</strong> <span class="formula-inline">logₐ(x) = y ⇔ aʸ = x</span>. Producto: <span class="formula-inline">log(A·B) = log A + log B</span>; Cociente: <span class="formula-inline">log(A/B) = log A - log B</span>.</li>
+            <li><strong>Vectores y Matrices:</strong> Módulo en ℝ²: <span class="formula-inline">|v| = √(x² + y²)</span>. Determinante 2×2: <span class="formula-inline">ad - bc</span>.</li>
+            <li><strong>Derivadas e Integrales básicas:</strong> Potencia derivada <span class="formula-inline">d/dx(xⁿ) = n·xⁿ⁻¹</span>; Integral definida <span class="formula-inline">∫ₐᵇ f(x)dx = F(b) - F(a)</span>.</li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="pie-reglas-oro">
+        <button type="button" id="btnCerrarReglasBottom" class="btn-principal btn-ocultar-reglas">
+          🙈 Cerrar / Ocultar reglas y volver al ejercicio
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Modal Aviso Final al completar las 10 preguntas (Estilo Certificado de Aventurero) -->
   <div id="modalAvisoFinal" class="modal-overlay oculto">
     <div class="tarjeta-modal-certificado">
@@ -97,8 +238,16 @@
   </header>
 
   <main class="layout-general">
-    <!-- Panel Izquierdo: Mensaje motivador en AZUL FUERTE cuando acierta -->
+    <!-- Panel Izquierdo: Botón oculto de Reglas de Oro + Mensaje motivador en AZUL FUERTE -->
     <aside class="panel-lateral panel-izquierdo" id="panelIzquierdo">
+      <div class="caja-boton-reglas">
+        <button type="button" id="btnAbrirReglasOro" class="btn-reglas-oro">
+          <span class="icono-btn-reglas">📜✨</span>
+          <span class="texto-btn-reglas">¿Deseas conocer las reglas de oro de las matemáticas?</span>
+          <small class="sub-btn-reglas">Toca aquí si deseas reforzar tus conocimientos</small>
+        </button>
+      </div>
+
       <div class="tarjeta-feedback-lateral oculto" id="cardMotivacionAcierto">
         <div class="icono-lateral">🌟👏</div>
         <h3 class="titulo-azul" id="tituloAciertoLateral">¡Excelente trabajo!</h3>
@@ -252,7 +401,7 @@
             <button class="btn-repaso-errores oculto" id="btnRepasarErrores">
               🔁 Practicar solo las que fallé (<span id="numFalladas">0</span>)
             </button>
-            <button class="btn-principal" id="btnNuevoIntento">🔄 Nuevo intento (10 preguntas nuevas)</button>
+            <button class="btn-principal" id="btnNuevoIntento">🔄 Siguiente bloque (10 preguntas del grado)</button>
             <button class="btn-secundario" id="btnVolverInicio">🏫 Elegir otra aula</button>
           </div>
         </div>
@@ -280,6 +429,7 @@
   </footer>
 
   <script src="ejercicios.js"></script>
+  <script src="ejercicios_extra.js"></script>
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
@@ -292,6 +442,67 @@
     imagenFirma.src = "firma.png";
 
     // =========================================================
+    // GESTIÓN DEL MODAL DE LAS REGLAS DE ORO DE LAS MATEMÁTICAS
+    // =========================================================
+    const modalReglasOro = document.getElementById("modalReglasOro");
+    const btnAbrirReglasOro = document.getElementById("btnAbrirReglasOro");
+    const btnCerrarReglasTop = document.getElementById("btnCerrarReglasTop");
+    const btnCerrarReglasBottom = document.getElementById("btnCerrarReglasBottom");
+    const buscadorReglas = document.getElementById("buscadorReglas");
+    const chipsFiltroReglas = document.querySelectorAll(".chip-filtro");
+    const bloquesRegla = document.querySelectorAll(".bloque-regla");
+
+    let categoriaReglaActiva = "todas";
+
+    function filtrarReglasOro() {
+      const q = buscadorReglas.value.trim().toLowerCase();
+      bloquesRegla.forEach(bloque => {
+        const cats = bloque.getAttribute("data-cat") || "";
+        const texto = bloque.textContent.toLowerCase();
+        const coincideCat = categoriaReglaActiva === "todas" || cats.includes(categoriaReglaActiva);
+        const coincideTexto = !q || texto.includes(q);
+        bloque.classList.toggle("oculto", !(coincideCat && coincideTexto));
+      });
+    }
+
+    btnAbrirReglasOro.onclick = () => {
+      cancelarAvanceAutomatico();
+      modalReglasOro.classList.remove("oculto");
+      buscadorReglas.value = "";
+      categoriaReglaActiva = "todas";
+      chipsFiltroReglas.forEach(c => c.classList.toggle("activo", c.dataset.cat === "todas"));
+      filtrarReglasOro();
+    };
+
+    function cerrarReglasOro() {
+      modalReglasOro.classList.add("oculto");
+    }
+
+    btnCerrarReglasTop.onclick = cerrarReglasOro;
+    btnCerrarReglasBottom.onclick = cerrarReglasOro;
+
+    modalReglasOro.addEventListener("click", (e) => {
+      if (e.target === modalReglasOro) cerrarReglasOro();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !modalReglasOro.classList.contains("oculto")) {
+        cerrarReglasOro();
+      }
+    });
+
+    buscadorReglas.addEventListener("input", filtrarReglasOro);
+
+    chipsFiltroReglas.forEach(chip => {
+      chip.onclick = () => {
+        categoriaReglaActiva = chip.dataset.cat;
+        chipsFiltroReglas.forEach(c => c.classList.remove("activo"));
+        chip.classList.add("activo");
+        filtrarReglasOro();
+      };
+    });
+
+    // =========================================================
     // GESTIÓN DEL NOMBRE E HISTORIAL LOCAL (localStorage)
     // =========================================================
     let nombreEstudiante = localStorage.getItem("mateInteractiva_nombre") || "";
@@ -299,6 +510,7 @@
     if (!progresoLocal.estrellas) progresoLocal.estrellas = 0;
     if (!progresoLocal.racha) progresoLocal.racha = 0;
     if (!progresoLocal.mejores) progresoLocal.mejores = {};
+    if (!progresoLocal.bloquePorGrado) progresoLocal.bloquePorGrado = {};
 
     function guardarProgreso() {
       localStorage.setItem("mateInteractiva_progreso", JSON.stringify(progresoLocal));
@@ -409,7 +621,7 @@
     }
 
     // =========================================================
-    // SISTEMA DE MÚSICA ALEGRE Y ENÉRGICA (DESPIERTA AL NIÑO)
+    // SISTEMA DE MÚSICA ALEGRE Y ENÉRGICA
     // =========================================================
     let audioCtx = null;
     let musicaActiva = false;
@@ -417,7 +629,6 @@
     let intervaloMelodia = null;
     let pasoNota = 0;
 
-    // Melodía rápida, saltarina y alegre en Do Mayor / Sol Mayor (estilo videojuego educativo)
     const melodiaAlegre = [
       523.25, 659.25, 783.99, 1046.50, 783.99, 659.25, 587.33, 783.99,
       659.25, 523.25, 587.33, 659.25, 783.99, 880.00, 1046.50, 783.99,
@@ -465,7 +676,6 @@
       btnMusica.textContent = "🎵 Música: ON";
       btnMusica.classList.add("activa");
 
-      // Tempo rápido y alegre (220 ms por pulso)
       intervaloMelodia = setInterval(() => {
         if (!musicaActiva) return;
         const freq = melodiaAlegre[pasoNota % melodiaAlegre.length];
@@ -521,7 +731,7 @@
         subnivel: "Preparatoria",
         esEscuela: true,
         aulas: [
-          { clave: "1.º Grado", etiqueta: "1.º de EGB", sub: "Preparatoria · 50 ejercicios", icono: "🧸" }
+          { clave: "1.º Grado", etiqueta: "1.º de EGB", sub: "Preparatoria · Currículo oficial", icono: "🧸" }
         ]
       },
       {
@@ -529,9 +739,9 @@
         subnivel: "Básica Elemental",
         esEscuela: true,
         aulas: [
-          { clave: "2.º Grado", etiqueta: "2.º de EGB", sub: "Básica Elemental · 50 ejercicios", icono: "✏️" },
-          { clave: "3.º Grado", etiqueta: "3.º de EGB", sub: "Básica Elemental · 50 ejercicios", icono: "📘" },
-          { clave: "4.º Grado", etiqueta: "4.º de EGB", sub: "Básica Elemental · 50 ejercicios", icono: "📗" }
+          { clave: "2.º Grado", etiqueta: "2.º de EGB", sub: "Básica Elemental · Currículo oficial", icono: "✏️" },
+          { clave: "3.º Grado", etiqueta: "3.º de EGB", sub: "Básica Elemental · Currículo oficial", icono: "📘" },
+          { clave: "4.º Grado", etiqueta: "4.º de EGB", sub: "Básica Elemental · Currículo oficial", icono: "📗" }
         ]
       },
       {
@@ -539,9 +749,9 @@
         subnivel: "Básica Media",
         esEscuela: true,
         aulas: [
-          { clave: "5.º Grado", etiqueta: "5.º de EGB", sub: "Básica Media · 50 ejercicios", icono: "📐" },
-          { clave: "6.º Grado", etiqueta: "6.º de EGB", sub: "Básica Media · 50 ejercicios", icono: "🧮" },
-          { clave: "7.º Grado", etiqueta: "7.º de EGB", sub: "Básica Media · 50 ejercicios", icono: "📊" }
+          { clave: "5.º Grado", etiqueta: "5.º de EGB", sub: "Básica Media · Currículo oficial", icono: "📐" },
+          { clave: "6.º Grado", etiqueta: "6.º de EGB", sub: "Básica Media · Currículo oficial", icono: "🧮" },
+          { clave: "7.º Grado", etiqueta: "7.º de EGB", sub: "Básica Media · Currículo oficial", icono: "📊" }
         ]
       },
       {
@@ -549,9 +759,9 @@
         subnivel: "Básica Superior",
         esEscuela: false,
         aulas: [
-          { clave: "8.º Grado", etiqueta: "8.º de EGB", sub: "Básica Superior · 50 ejercicios", icono: "🧭" },
-          { clave: "9.º Grado", etiqueta: "9.º de EGB", sub: "Básica Superior · 50 ejercicios", icono: "📈" },
-          { clave: "10.º Grado", etiqueta: "10.º de EGB", sub: "Básica Superior · 50 ejercicios", icono: "🔬" }
+          { clave: "8.º Grado", etiqueta: "8.º de EGB", sub: "Básica Superior · Currículo oficial", icono: "🧭" },
+          { clave: "9.º Grado", etiqueta: "9.º de EGB", sub: "Básica Superior · Currículo oficial", icono: "📈" },
+          { clave: "10.º Grado", etiqueta: "10.º de EGB", sub: "Básica Superior · Currículo oficial", icono: "🔬" }
         ]
       },
       {
@@ -559,9 +769,9 @@
         subnivel: "Bachillerato (BGU)",
         esEscuela: false,
         aulas: [
-          { clave: "1.º Bachillerato", etiqueta: "1.º de Bachillerato", sub: "BGU · 50 ejercicios", icono: "🎓" },
-          { clave: "2.º Bachillerato", etiqueta: "2.º de Bachillerato", sub: "BGU · 50 ejercicios", icono: "🏛️" },
-          { clave: "3.º Bachillerato", etiqueta: "3.º de Bachillerato", sub: "BGU · 50 ejercicios", icono: "🚀" }
+          { clave: "1.º Bachillerato", etiqueta: "1.º de Bachillerato", sub: "BGU · Currículo oficial", icono: "🎓" },
+          { clave: "2.º Bachillerato", etiqueta: "2.º de Bachillerato", sub: "BGU · Currículo oficial", icono: "🏛️" },
+          { clave: "3.º Bachillerato", etiqueta: "3.º de Bachillerato", sub: "BGU · Currículo oficial", icono: "🚀" }
         ]
       }
     ];
@@ -660,6 +870,7 @@
         const contenedor = document.getElementById(grupo.contenedorId);
         contenedor.innerHTML = "";
         grupo.aulas.forEach(aula => {
+          const totalBanco = (baseDatosEjercicios[aula.clave] || []).length;
           const mejor = progresoLocal.mejores[aula.clave];
           const badgeRecord = mejor !== undefined
             ? `<span class="record-aula">🏆 Récord: ${mejor}/10</span>`
@@ -670,12 +881,12 @@
           btn.innerHTML = `
             <span class="icono-aula">${aula.icono}</span>
             <strong>${aula.etiqueta}</strong>
-            <small>${aula.sub}</small>
+            <small>${aula.sub} (${totalBanco} ejerc.)</small>
             ${badgeRecord}
           `;
           btn.onclick = () => {
             iniciarMusicaFondo();
-            iniciarAula(aula.clave, aula.etiqueta, grupo.subnivel, grupo.esEscuela, false);
+            iniciarAula(aula.clave, aula.etiqueta, grupo.subnivel, grupo.esEscuela, false, false);
           };
           contenedor.appendChild(btn);
         });
@@ -687,13 +898,24 @@
       cardMotivacionError.classList.add("oculto");
     }
 
-    function seleccionarAleatorios(lista, cantidad) {
-      const copia = [...lista];
-      for (let i = copia.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copia[i], copia[j]] = [copia[j], copia[i]];
+    // Selección ordenada y progresiva por bloque curricular dentro del grado (sin mezclar niveles)
+    function seleccionarBloqueSecuencial(banco, claveAula, avanzarBloque = false) {
+      const tamBloque = 10;
+      const totalBloques = Math.max(1, Math.ceil(banco.length / tamBloque));
+      let idxBloque = progresoLocal.bloquePorGrado[claveAula] || 0;
+
+      if (avanzarBloque) {
+        idxBloque = (idxBloque + 1) % totalBloques;
+        progresoLocal.bloquePorGrado[claveAula] = idxBloque;
+        guardarProgreso();
       }
-      return copia.slice(0, cantidad);
+
+      const inicio = idxBloque * tamBloque;
+      let seleccion = banco.slice(inicio, inicio + tamBloque);
+      if (seleccion.length < tamBloque && banco.length >= tamBloque) {
+        seleccion = banco.slice(banco.length - tamBloque);
+      }
+      return seleccion;
     }
 
     function generarOpcionesMultiples(respuestaCorrecta) {
@@ -734,7 +956,7 @@
       return arr;
     }
 
-    function iniciarAula(claveAula, etiquetaAula, subnivel, nivelEscuela, soloErrores = false) {
+    function iniciarAula(claveAula, etiquetaAula, subnivel, nivelEscuela, soloErrores = false, avanzarBloque = false) {
       cancelarAvanceAutomatico();
       claveAulaActual = claveAula;
       etiquetaAulaActual = etiquetaAula;
@@ -746,7 +968,7 @@
         rondaActual = [...preguntasFalladas];
       } else {
         const banco = baseDatosEjercicios[claveAula] || [];
-        rondaActual = seleccionarAleatorios(banco, 10);
+        rondaActual = seleccionarBloqueSecuencial(banco, claveAula, avanzarBloque);
       }
 
       preguntasFalladas = [];
@@ -856,7 +1078,7 @@
       const alumno = nombreEstudiante || "Campeón/a";
       ocultarTarjetasLaterales();
 
-      const desplazamientos = [0, 45, 95, 145, 190];
+      const desplazamientos = [0, 25, 55, 85];
       const margenAleatorio = desplazamientos[Math.floor(Math.random() * desplazamientos.length)];
 
       if (esAcierto) {
@@ -978,7 +1200,6 @@
       mostrarMensajeLateral(esCorrecta);
       btnProcedimiento.classList.remove("oculto");
 
-      // Avance automático tras mostrar la retroalimentación
       const tiempoEspera = esCorrecta ? 1650 : 2300;
       timerAvanceAutomatico = setTimeout(() => {
         avanzarSiguientePregunta();
@@ -1019,7 +1240,6 @@
       cajaPista.classList.toggle("oculto");
     };
 
-    // Si abre el procedimiento detallado, pausa el avance automático para leer tranquilo
     btnProcedimiento.onclick = () => {
       if (!respondida) return;
       cancelarAvanceAutomatico();
@@ -1185,7 +1405,6 @@
         msgEspecial.classList.remove("oculto");
       }
 
-      // Mostrar automáticamente el aviso modal al terminar las 10 preguntas
       setTimeout(() => {
         abrirModalCertificado();
       }, 450);
@@ -1205,11 +1424,9 @@
         day: "numeric"
       });
 
-      // Fondo crema elegante
       ctx.fillStyle = "#fffdf7";
       ctx.fillRect(0, 0, 1200, 850);
 
-      // Marco exterior azul marino y borde dorado
       ctx.strokeStyle = "#072f5f";
       ctx.lineWidth = 24;
       ctx.strokeRect(24, 24, 1152, 802);
@@ -1218,7 +1435,6 @@
       ctx.lineWidth = 6;
       ctx.strokeRect(48, 48, 1104, 754);
 
-      // Encabezado del Diploma
       ctx.fillStyle = "#072f5f";
       ctx.font = "bold 26px Segoe UI, sans-serif";
       ctx.textAlign = "center";
@@ -1232,12 +1448,10 @@
       ctx.font = "25px Segoe UI, sans-serif";
       ctx.fillText("Se otorga el presente reconocimiento académico a:", 600, 255);
 
-      // Nombre y apellido del estudiante
       ctx.fillStyle = "#1d4ed8";
       ctx.font = "bold 50px Georgia, serif";
       ctx.fillText(alumno, 600, 335);
 
-      // Línea decorativa bajo el nombre
       ctx.strokeStyle = "#eab308";
       ctx.lineWidth = 3;
       ctx.beginPath();
@@ -1245,7 +1459,6 @@
       ctx.lineTo(940, 355);
       ctx.stroke();
 
-      // Detalle del logro
       ctx.fillStyle = "#1e293b";
       ctx.font = "24px Segoe UI, sans-serif";
       ctx.fillText(
@@ -1262,12 +1475,10 @@
       ctx.font = "bold 29px Segoe UI, sans-serif";
       ctx.fillText(`Calificación obtenida: ${aciertos} de ${total} aciertos`, 600, 514);
 
-      // Fecha de emisión
       ctx.fillStyle = "#475569";
       ctx.font = "20px Segoe UI, sans-serif";
       ctx.fillText(`Emitido el ${fecha} · Ecuador`, 600, 565);
 
-      // Dibujar la firma real de Félix Coque (firma.png) centrada sobre la línea
       if (imagenFirma.complete && imagenFirma.naturalWidth > 0) {
         const anchoMax = 290;
         const altoMax = 140;
@@ -1283,7 +1494,6 @@
         ctx.restore();
       }
 
-      // Línea y cargo debajo de la firma
       ctx.strokeStyle = "#0f172a";
       ctx.lineWidth = 2;
       ctx.beginPath();
@@ -1299,7 +1509,6 @@
       ctx.font = "18px Segoe UI, sans-serif";
       ctx.fillText("Autor y Desarrollador · Matemática Interactiva 2026", 600, 782);
 
-      // Descarga automática
       const enlace = document.createElement("a");
       enlace.download = `Diploma_MateInteractiva_${alumno.replace(/\s+/g, "_")}.png`;
       enlace.href = canvas.toDataURL("image/png");
@@ -1307,7 +1516,7 @@
     }
 
     document.getElementById("btnRepasarErrores").onclick = () =>
-      iniciarAula(claveAulaActual, etiquetaAulaActual, subnivelActual, esEscuela, true);
+      iniciarAula(claveAulaActual, etiquetaAulaActual, subnivelActual, esEscuela, true, false);
 
     function lanzarGlobosYCaritas() {
       const capa = document.getElementById("capaCelebracion");
@@ -1329,7 +1538,7 @@
     }
 
     document.getElementById("btnNuevoIntento").onclick = () =>
-      iniciarAula(claveAulaActual, etiquetaAulaActual, subnivelActual, esEscuela, false);
+      iniciarAula(claveAulaActual, etiquetaAulaActual, subnivelActual, esEscuela, false, true);
 
     document.getElementById("btnVolver").onclick = () => {
       cancelarAvanceAutomatico();
