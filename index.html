@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MateInteractiva - Escuela y Colegio</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header>
+    <h1>🧮 MateInteractiva</h1>
+    <p>Selecciona tu grado o curso para empezar a practicar</p>
+    <button class="btn-manual" onclick="mostrarManual()">📖 Ver Manual de Uso</button>
+  </header>
+
+  <main>
+    <section class="selector-bloque">
+      <h2>🏫 Escuela (Educación Básica)</h2>
+      <div class="grid-grados" id="botones-escuela"></div>
+    </section>
+
+    <section class="selector-bloque">
+      <h2>🎓 Colegio (Básica Superior y Bachillerato)</h2>
+      <div class="grid-grados" id="botones-colegio"></div>
+    </section>
+
+    <section id="zona-ejercicios" class="oculto">
+      <div class="cabecera-grado">
+        <h2 id="titulo-grado-seleccionado"></h2>
+        <button class="btn-volver" onclick="volverInicio()">⬅ Cambiar de grado</button>
+      </div>
+      <div id="lista-ejercicios"></div>
+    </section>
+
+    <section id="zona-manual" class="oculto caja-blanca">
+      <h2>📖 Manual Rápido de Uso</h2>
+      <p><strong>Para estudiantes:</strong> Haz clic en tu grado, elige un tema y resuelve los ejercicios interactivos directamente en pantalla. No necesitas registrarte.</p>
+      <p><strong>Para docentes (cómo agregar ejercicios):</strong> Abre el archivo <code>ejercicios.js</code> en tu computadora, busca el grado deseado y agrega un nuevo bloque con el título y el enlace o pregunta. Guarda y sincroniza con GitHub.</p>
+      <button class="btn-volver" onclick="volverInicio()">Cerrar Manual</button>
+    </section>
+  </main>
+
+  <script src="ejercicios.js"></script>
+  <script>
+    const gradosEscuela = ["1.º Grado", "2.º Grado", "3.º Grado", "4.º Grado", "5.º Grado", "6.º Grado", "7.º Grado"];
+    const gradosColegio = ["8.º Grado", "9.º Grado", "10.º Grado", "1.º Bachillerato", "2.º Bachillerato", "3.º Bachillerato"];
+
+    function crearBotones(lista, contenedorId, claseColor) {
+      const contenedor = document.getElementById(contenedorId);
+      lista.forEach(grado => {
+        const btn = document.createElement("button");
+        btn.className = `btn-grado ${claseColor}`;
+        btn.textContent = grado;
+        btn.onclick = () => abrirGrado(grado);
+        contenedor.appendChild(btn);
+      });
+    }
+
+    crearBotones(gradosEscuela, "botones-escuela", "escuela");
+    crearBotones(gradosColegio, "botones-colegio", "colegio");
+
+    function abrirGrado(grado) {
+      document.querySelectorAll(".selector-bloque, #zona-manual").forEach(el => el.classList.add("oculto"));
+      const zona = document.getElementById("zona-ejercicios");
+      zona.classList.remove("oculto");
+      document.getElementById("titulo-grado-seleccionado").textContent = `Ejercicios de ${grado}`;
+      
+      const contenedor = document.getElementById("lista-ejercicios");
+      contenedor.innerHTML = "";
+      const actividades = baseDatosEjercicios[grado] || [];
+
+      if (actividades.length === 0) {
+        contenedor.innerHTML = "<p class='caja-blanca'>Pronto agregaremos ejercicios para este grado.</p>";
+        return;
+      }
+
+      actividades.forEach((act, index) => {
+        const tarjeta = document.createElement("div");
+        tarjeta.className = "tarjeta-ejercicio";
+        let contenidoHTML = `<h3>${index + 1}. ${act.titulo}</h3><p>${act.descripcion}</p>`;
+        
+        if (act.tipo === "pregunta") {
+          contenidoHTML += `
+            <div class="quiz-box">
+              <p class="enunciado"><strong>Resuelve:</strong> ${act.pregunta}</p>
+              <input type="text" id="resp-${index}" placeholder="Tu respuesta...">
+              <button onclick="verificarRespuesta('${grado}', ${index})">Comprobar</button>
+              <p id="feedback-${index}" class="feedback"></p>
+            </div>`;
+        } else if (act.tipo === "iframe") {
+          contenidoHTML += `<div class="iframe-container">${act.codigoEmbed}</div>`;
+        }
+        tarjeta.innerHTML = contenidoHTML;
+        contenedor.appendChild(tarjeta);
+      });
+    }
+
+    function verificarRespuesta(grado, index) {
+      const act = baseDatosEjercicios[grado][index];
+      const valor = document.getElementById(`resp-${index}`).value.trim().toLowerCase();
+      const fb = document.getElementById(`feedback-${index}`);
+      if (valor === act.respuesta.toLowerCase()) {
+        fb.textContent = "✅ ¡Excelente! Respuesta correcta.";
+        fb.style.color = "green";
+      } else {
+        fb.textContent = `❌ Intenta de nuevo. Pista: ${act.pista || "Revisa tu cálculo."}`;
+        fb.style.color = "#d93025";
+      }
+    }
+
+    function mostrarManual() {
+      document.querySelectorAll(".selector-bloque, #zona-ejercicios").forEach(el => el.classList.add("oculto"));
+      document.getElementById("zona-manual").classList.remove("oculto");
+    }
+
+    function volverInicio() {
+      document.querySelectorAll("#zona-ejercicios, #zona-manual").forEach(el => el.classList.add("oculto"));
+      document.querySelectorAll(".selector-bloque").forEach(el => el.classList.remove("oculto"));
+    }
+  </script>
+</body>
+</html>
