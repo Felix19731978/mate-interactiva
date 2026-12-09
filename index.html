@@ -11,16 +11,16 @@
 <body>
   <div id="capaCelebracion" class="capa-celebracion"></div>
 
-  <!-- Modal / Ventana de ingreso del nombre del estudiante -->
+  <!-- Modal / Ventana de ingreso inicial del nombre -->
   <div id="modalNombre" class="modal-overlay">
     <div class="tarjeta-modal-nombre">
       <div class="icono-modal">👋📐🎓</div>
       <h2>¡Bienvenido a Matemática Interactiva!</h2>
-      <p>Escribe tu nombre completo para personalizar tu experiencia y tus diplomas:</p>
+      <p>Escribe tu nombre para personalizar tu experiencia de aprendizaje:</p>
       <input
         type="text"
         id="inputNombreEstudiante"
-        placeholder="Ej: Sofía Andrade, Mateo Pérez..."
+        placeholder="Ej: Sofía, Benja, Mateo..."
         maxlength="40"
         autocomplete="off"
       />
@@ -30,12 +30,53 @@
     </div>
   </div>
 
-  <!-- Botón flotante para activar o silenciar la música de fondo -->
-  <button id="btnMusica" class="btn-musica-flotante" title="Activar o silenciar música de fondo">
+  <!-- Modal Aviso Final al completar las 10 preguntas (Estilo Certificado de Aventurero) -->
+  <div id="modalAvisoFinal" class="modal-overlay oculto">
+    <div class="tarjeta-modal-certificado">
+      <div class="barra-stats-modal">
+        <span>🏆 Nivel: <strong id="modalNivelTxt">1.º EGB</strong></span>
+        <span>⭐ Estrellas: <strong id="modalEstrellasTxt">0</strong></span>
+        <span>🔥 Racha: <strong id="modalRachaTxt">0</strong></span>
+        <span>✨ Puntos: <strong id="modalPuntosTxt">10/10</strong></span>
+      </div>
+
+      <h2 class="titulo-modal-cert">¡Preparamos tu Diploma de Aventurero! 🎓</h2>
+      <p class="subtitulo-modal-cert">Escribe tus datos reales para imprimir tu certificado oficial de juego:</p>
+
+      <div class="grid-inputs-certificado">
+        <input
+          type="text"
+          id="inputCertNombre"
+          placeholder="Tu Nombre"
+          maxlength="25"
+          autocomplete="off"
+        />
+        <input
+          type="text"
+          id="inputCertApellido"
+          placeholder="Tu Apellido"
+          maxlength="25"
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="botones-modal-certificado">
+        <button type="button" id="btnModalGenerarCert" class="btn-cert-verde">
+          ✨ Generar Certificado
+        </button>
+        <button type="button" id="btnModalCancelar" class="btn-cert-rojo">
+          Cancelar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Botón flotante para activar o silenciar la música -->
+  <button id="btnMusica" class="btn-musica-flotante" title="Activar o silenciar música alegre">
     🔇 Música: OFF
   </button>
 
-  <!-- Encabezado lleno de figuras geométricas, álgebra y trigonometría en color naranja -->
+  <!-- Encabezado compacto lleno de figuras geométricas, álgebra y trigonometría en naranja -->
   <header class="encabezado-matematico">
     <div class="patron-matematico" aria-hidden="true">
       <span>△</span><span>a² + b² = c²</span><span>⬡</span><span>sen²θ + cos²θ = 1</span><span>□</span>
@@ -45,8 +86,6 @@
       <span>3x + 5 = 20</span><span>■</span><span>V = ⁴⁄₃πr³</span><span>⬟</span><span>(a + b)² = a² + 2ab + b²</span>
       <span>📏</span><span>cos(2θ) = cos²θ - sen²θ</span><span>△</span><span>Δ = b² - 4ac</span><span>⬡</span>
       <span>∫ f(x) dx</span><span>○</span><span>7 × 8 = 56</span><span>□</span><span>sen(30°) = ½</span>
-      <span>◇</span><span>√144 = 12</span><span>⏢</span><span>π ≈ 3.1416</span><span>▲</span>
-      <span>y = ax² + bx + c</span><span>⬢</span><span>P = 2πr</span><span>◯</span><span>e^(iπ) + 1 = 0</span>
     </div>
 
     <div class="tarjeta-titulo-interactiva" id="tarjetaTitulo">
@@ -58,7 +97,7 @@
   </header>
 
   <main class="layout-general">
-    <!-- Panel Izquierdo: Mensaje motivador en AZUL FUERTE en posición dinámica cuando acierta -->
+    <!-- Panel Izquierdo: Mensaje motivador en AZUL FUERTE cuando acierta -->
     <aside class="panel-lateral panel-izquierdo" id="panelIzquierdo">
       <div class="tarjeta-feedback-lateral oculto" id="cardMotivacionAcierto">
         <div class="icono-lateral">🌟👏</div>
@@ -67,29 +106,20 @@
       </div>
     </aside>
 
-    <!-- Columna Central -->
+    <!-- Columna Central Compacta -->
     <div class="contenedor-principal">
-      <!-- Barra de saludo, estadísticas locales y selector de modo -->
+      <!-- Barra compacta de saludo, estadísticas y selector de modo -->
       <div class="panel-usuario-top" id="panelUsuarioTop">
         <div class="fila-saludo">
           <span>👋 ¡Hola, <strong id="displayNombreEstudiante">Estudiante</strong>!</span>
           <div class="stats-estudiante">
-            <span class="stat-pill" title="Estrellas acumuladas">⭐ <strong id="statEstrellas">0</strong> estrellas</span>
-            <span class="stat-pill" title="Racha actual de aciertos seguidos">🔥 Racha: <strong id="statRacha">0</strong></span>
+            <span class="stat-pill">⭐ <strong id="statEstrellas">0</strong> estrellas</span>
+            <span class="stat-pill">🔥 Racha: <strong id="statRacha">0</strong></span>
             <button class="btn-cambiar-nombre" id="btnCambiarNombre">✏️ Cambiar nombre</button>
           </div>
-        </div>
-
-        <!-- Selector de Modo: Práctica Libre vs Evaluación / Tarea -->
-        <div class="selector-modo-barra">
-          <span class="etiqueta-modo">Modo de trabajo:</span>
           <div class="opciones-modo">
-            <button type="button" class="btn-modo activo" id="btnModoLibre">
-              🟢 Práctica Libre (con pistas)
-            </button>
-            <button type="button" class="btn-modo" id="btnModoTarea">
-              📝 Evaluación / Tarea (cronómetro y código)
-            </button>
+            <button type="button" class="btn-modo activo" id="btnModoLibre">🟢 Práctica Libre</button>
+            <button type="button" class="btn-modo" id="btnModoTarea">📝 Evaluación / Tarea</button>
           </div>
         </div>
       </div>
@@ -137,7 +167,7 @@
         </div>
       </section>
 
-      <!-- Área de práctica -->
+      <!-- Área de práctica compacta con avance automático -->
       <section class="panel-practica oculto" id="panelPractica">
         <div class="barra-superior">
           <button class="btn-volver" id="btnVolver">← Cambiar de aula</button>
@@ -159,8 +189,10 @@
         </div>
 
         <article class="tarjeta-ejercicio" id="tarjetaEjercicio">
-          <span class="etiqueta-tema" id="temaEjercicio">Tema</span>
-          <p class="descripcion-ejercicio" id="descEjercicio">Descripción</p>
+          <div class="cabecera-pregunta-compacta">
+            <span class="etiqueta-tema" id="temaEjercicio">Tema</span>
+            <span class="descripcion-ejercicio" id="descEjercicio">Descripción</span>
+          </div>
           <h3 class="pregunta-texto" id="preguntaTexto">¿Cuánto es 2 + 2?</h3>
 
           <!-- Entrada por teclado (4.º EGB en adelante) -->
@@ -174,7 +206,7 @@
             <button class="btn-principal" id="btnVerificar">Verificar</button>
           </div>
 
-          <!-- Selector visual de opciones sin edición (1.º, 2.º y 3.º EGB) -->
+          <!-- Selector visual de opciones (1.º, 2.º y 3.º EGB) -->
           <div class="zona-opciones oculto" id="zonaOpciones">
             <p class="instruccion-opciones">👆 Toca la respuesta correcta:</p>
             <div class="grid-opciones" id="gridOpciones"></div>
@@ -188,7 +220,7 @@
           <div class="acciones-apoyo">
             <button class="btn-secundario" id="btnPista">💡 Ver pista</button>
             <button class="btn-secundario oculto" id="btnProcedimiento">📖 Ver procedimiento detallado</button>
-            <button class="btn-siguiente oculto" id="btnSiguiente">Siguiente pregunta →</button>
+            <button class="btn-continuar-manual oculto" id="btnContinuarManual">Continuar ahora →</button>
           </div>
 
           <div class="caja-apoyo oculto" id="cajaPista"></div>
@@ -214,11 +246,11 @@
 
           <!-- Botones principales de acción final -->
           <div class="botones-resumen">
-            <button class="btn-diploma oculto" id="btnDescargarDiploma">
-              🏅 Descargar Diploma de Honor (PNG)
+            <button class="btn-diploma" id="btnAbrirModalDiploma">
+              🏅 Generar / Descargar Diploma (PNG)
             </button>
             <button class="btn-repaso-errores oculto" id="btnRepasarErrores">
-              🔁 Practicar solo las preguntas que fallé (<span id="numFalladas">0</span>)
+              🔁 Practicar solo las que fallé (<span id="numFalladas">0</span>)
             </button>
             <button class="btn-principal" id="btnNuevoIntento">🔄 Nuevo intento (10 preguntas nuevas)</button>
             <button class="btn-secundario" id="btnVolverInicio">🏫 Elegir otra aula</button>
@@ -227,7 +259,7 @@
       </section>
     </div>
 
-    <!-- Panel Derecho: Mensaje de mentalidad de crecimiento en ROJO en posición dinámica cuando se equivoca -->
+    <!-- Panel Derecho: Mensaje de mentalidad de crecimiento en ROJO cuando se equivoca -->
     <aside class="panel-lateral panel-derecho" id="panelDerecho">
       <div class="tarjeta-feedback-lateral tarjeta-error-lateral oculto" id="cardMotivacionError">
         <div class="icono-lateral">💪🧠</div>
@@ -240,7 +272,7 @@
   <!-- Canvas oculto para generar el Diploma de Honor descargable -->
   <canvas id="canvasDiploma" width="1200" height="850" class="oculto"></canvas>
 
-  <!-- Pie de página visible y contrastado con la Marca Personal de Félix Coque -->
+  <!-- Pie de página compacto con la Marca Personal de Félix Coque -->
   <footer class="pie-marca-personal">
     <div class="contenido-footer">
       <p class="nombre-marca">DESARROLLADO POR: <strong>FÉLIX COQUE 2026</strong></p>
@@ -249,7 +281,6 @@
 
   <script src="ejercicios.js"></script>
   <script>
-    // Registro del Service Worker para instalación PWA en celulares
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
         navigator.serviceWorker.register("./sw.js").catch(() => {});
@@ -378,7 +409,7 @@
     }
 
     // =========================================================
-    // SISTEMA DE MÚSICA AMBIENTAL ALEGRE Y EFECTOS DE SONIDO
+    // SISTEMA DE MÚSICA ALEGRE Y ENÉRGICA (DESPIERTA AL NIÑO)
     // =========================================================
     let audioCtx = null;
     let musicaActiva = false;
@@ -386,10 +417,14 @@
     let intervaloMelodia = null;
     let pasoNota = 0;
 
+    // Melodía rápida, saltarina y alegre en Do Mayor / Sol Mayor (estilo videojuego educativo)
     const melodiaAlegre = [
-      261.63, 329.63, 392.00, 523.25, 392.00, 329.63, 293.66, 349.23,
-      440.00, 523.25, 440.00, 349.23, 329.63, 392.00, 493.88, 587.33,
-      523.25, 392.00, 329.63, 261.63
+      523.25, 659.25, 783.99, 1046.50, 783.99, 659.25, 587.33, 783.99,
+      659.25, 523.25, 587.33, 659.25, 783.99, 880.00, 1046.50, 783.99,
+      659.25, 783.99, 880.00, 1046.50, 987.77, 783.99, 659.25, 523.25
+    ];
+    const bajoAlegre = [
+      261.63, 392.00, 329.63, 392.00, 293.66, 392.00, 349.23, 392.00
     ];
 
     const btnMusica = document.getElementById("btnMusica");
@@ -404,7 +439,7 @@
       }
     }
 
-    function tocarNotaSuave(freq, duracion = 0.38, volumen = 0.045, tipo = "sine") {
+    function tocarNotaViva(freq, duracion = 0.18, volumen = 0.055, tipo = "triangle") {
       if (!audioCtx || !musicaActiva) return;
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
@@ -412,7 +447,7 @@
       osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
 
       gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(volumen, audioCtx.currentTime + 0.04);
+      gain.gain.exponentialRampToValueAtTime(volumen, audioCtx.currentTime + 0.015);
       gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + duracion);
 
       osc.connect(gain);
@@ -430,15 +465,18 @@
       btnMusica.textContent = "🎵 Música: ON";
       btnMusica.classList.add("activa");
 
+      // Tempo rápido y alegre (220 ms por pulso)
       intervaloMelodia = setInterval(() => {
         if (!musicaActiva) return;
         const freq = melodiaAlegre[pasoNota % melodiaAlegre.length];
-        tocarNotaSuave(freq, 0.42, 0.045, "sine");
-        if (pasoNota % 4 === 0) {
-          tocarNotaSuave(freq / 2, 0.7, 0.03, "triangle");
+        tocarNotaViva(freq, 0.19, 0.05, "triangle");
+
+        if (pasoNota % 2 === 0) {
+          const bFreq = bajoAlegre[(pasoNota / 2) % bajoAlegre.length];
+          tocarNotaViva(bFreq, 0.24, 0.04, "sine");
         }
         pasoNota++;
-      }, 480);
+      }, 220);
     }
 
     function detenerMusicaFondo() {
@@ -462,15 +500,15 @@
       if (!musicaActiva) return;
       asegurarAudioCtx();
       [523.25, 659.25, 783.99, 1046.50].forEach((f, i) => {
-        setTimeout(() => tocarNotaSuave(f, 0.25, 0.08, "triangle"), i * 90);
+        setTimeout(() => tocarNotaViva(f, 0.22, 0.09, "triangle"), i * 75);
       });
     }
 
     function sonidoError() {
       if (!musicaActiva) return;
       asegurarAudioCtx();
-      [329.63, 277.18].forEach((f, i) => {
-        setTimeout(() => tocarNotaSuave(f, 0.28, 0.06, "sine"), i * 140);
+      [349.23, 293.66].forEach((f, i) => {
+        setTimeout(() => tocarNotaViva(f, 0.22, 0.07, "sine"), i * 120);
       });
     }
 
@@ -570,6 +608,7 @@
     let aciertos = 0;
     let respondida = false;
     let opcionSeleccionada = null;
+    let timerAvanceAutomatico = null;
 
     const panelSeleccion = document.getElementById("panelSeleccion");
     const panelPractica = document.getElementById("panelPractica");
@@ -589,7 +628,7 @@
     const cajaProcedimiento = document.getElementById("cajaProcedimiento");
     const btnPista = document.getElementById("btnPista");
     const btnProcedimiento = document.getElementById("btnProcedimiento");
-    const btnSiguiente = document.getElementById("btnSiguiente");
+    const btnContinuarManual = document.getElementById("btnContinuarManual");
 
     const cardMotivacionAcierto = document.getElementById("cardMotivacionAcierto");
     const tituloAciertoLateral = document.getElementById("tituloAciertoLateral");
@@ -598,6 +637,23 @@
     const cardMotivacionError = document.getElementById("cardMotivacionError");
     const tituloErrorLateral = document.getElementById("tituloErrorLateral");
     const textoMensajeError = document.getElementById("textoMensajeError");
+
+    function cancelarAvanceAutomatico() {
+      if (timerAvanceAutomatico) {
+        clearTimeout(timerAvanceAutomatico);
+        timerAvanceAutomatico = null;
+      }
+    }
+
+    function avanzarSiguientePregunta() {
+      cancelarAvanceAutomatico();
+      indiceActual++;
+      if (indiceActual < rondaActual.length) {
+        mostrarEjercicio();
+      } else {
+        mostrarResumenFinal();
+      }
+    }
 
     function renderizarAulas() {
       estructuraEcuador.forEach(grupo => {
@@ -679,6 +735,7 @@
     }
 
     function iniciarAula(claveAula, etiquetaAula, subnivel, nivelEscuela, soloErrores = false) {
+      cancelarAvanceAutomatico();
       claveAulaActual = claveAula;
       etiquetaAulaActual = etiquetaAula;
       subnivelActual = subnivel;
@@ -732,6 +789,7 @@
     }
 
     function mostrarEjercicio() {
+      cancelarAvanceAutomatico();
       respondida = false;
       opcionSeleccionada = null;
       const ej = rondaActual[indiceActual];
@@ -749,7 +807,7 @@
       cajaPista.classList.add("oculto");
       cajaProcedimiento.classList.add("oculto");
       btnProcedimiento.classList.add("oculto");
-      btnSiguiente.classList.add("oculto");
+      btnContinuarManual.classList.add("oculto");
       ocultarTarjetasLaterales();
 
       if (modoEvaluacion && !esRondaRepaso) {
@@ -798,7 +856,7 @@
       const alumno = nombreEstudiante || "Campeón/a";
       ocultarTarjetasLaterales();
 
-      const desplazamientos = [0, 75, 155, 230, 310];
+      const desplazamientos = [0, 45, 95, 145, 190];
       const margenAleatorio = desplazamientos[Math.floor(Math.random() * desplazamientos.length)];
 
       if (esAcierto) {
@@ -890,6 +948,11 @@
         btnVerificar.disabled = true;
       }
 
+      const esUltima = indiceActual === rondaActual.length - 1;
+      const avisoAvance = esUltima
+        ? `<span class="badge-auto-avance">🏁 Finalizando ronda...</span>`
+        : `<span class="badge-auto-avance">⏩ Pasando a la siguiente...</span>`;
+
       cajaFeedback.classList.remove("oculto");
       if (esCorrecta) {
         aciertos++;
@@ -899,7 +962,7 @@
 
         document.getElementById("contadorAciertos").textContent = aciertos;
         cajaFeedback.className = "retroalimentacion correcta";
-        cajaFeedback.innerHTML = `✅ <strong>¡Muy bien, ${alumno}!</strong> La respuesta correcta es <strong>${ej.respuesta}</strong>. (+1 ⭐)`;
+        cajaFeedback.innerHTML = `✅ <strong>¡Muy bien, ${alumno}!</strong> La respuesta correcta es <strong>${ej.respuesta}</strong>. (+1 ⭐) ${avisoAvance}`;
         sonidoAcierto();
         lanzarExplosionLuces();
       } else {
@@ -908,36 +971,37 @@
         guardarProgreso();
 
         cajaFeedback.className = "retroalimentacion incorrecta";
-        cajaFeedback.innerHTML = `❌ <strong>Casi, ${alumno}.</strong> La respuesta correcta es <strong>${ej.respuesta}</strong>. Revisa el procedimiento detallado para comprender cómo se resuelve.`;
+        cajaFeedback.innerHTML = `❌ <strong>Casi, ${alumno}.</strong> La respuesta correcta es <strong>${ej.respuesta}</strong>. ${avisoAvance}`;
         sonidoError();
       }
 
       mostrarMensajeLateral(esCorrecta);
       btnProcedimiento.classList.remove("oculto");
 
-      btnSiguiente.textContent = indiceActual === rondaActual.length - 1
-        ? "Ver resultado final 🏆"
-        : "Siguiente pregunta →";
-      btnSiguiente.classList.remove("oculto");
+      // Avance automático tras mostrar la retroalimentación
+      const tiempoEspera = esCorrecta ? 1650 : 2300;
+      timerAvanceAutomatico = setTimeout(() => {
+        avanzarSiguientePregunta();
+      }, tiempoEspera);
     }
 
     function construirProcedimientoDetallado(ej) {
       const pasosOriginales = Array.isArray(ej.procedimiento) ? ej.procedimiento : [String(ej.procedimiento)];
       let htmlPasos = "";
 
-      htmlPasos += `<li><strong>1. Comprensión del problema (${ej.titulo}):</strong> Leemos con atención el enunciado: <em>"${ej.pregunta}"</em>.</li>`;
-      htmlPasos += `<li><strong>2. Estrategia o regla matemática a aplicar:</strong> ${ej.pista}</li>`;
+      htmlPasos += `<li><strong>1. Comprensión (${ej.titulo}):</strong> <em>"${ej.pregunta}"</em>.</li>`;
+      htmlPasos += `<li><strong>2. Regla o pista:</strong> ${ej.pista}</li>`;
 
       if (pasosOriginales.length === 1) {
-        htmlPasos += `<li><strong>3. Desarrollo del cálculo:</strong> Aplicamos la operación planteada paso por paso: <strong>${pasosOriginales[0]}</strong></li>`;
+        htmlPasos += `<li><strong>3. Desarrollo:</strong> <strong>${pasosOriginales[0]}</strong></li>`;
       } else {
         pasosOriginales.forEach((paso, idx) => {
-          htmlPasos += `<li><strong>${idx + 3}. Desarrollo (parte ${idx + 1}):</strong> ${paso}</li>`;
+          htmlPasos += `<li><strong>${idx + 3}. Paso ${idx + 1}:</strong> ${paso}</li>`;
         });
       }
 
       const numFinal = pasosOriginales.length === 1 ? 4 : pasosOriginales.length + 3;
-      htmlPasos += `<li><strong>${numFinal}. Verificación y resultado final:</strong> Al completar todas las operaciones anteriores, confirmamos que la respuesta correcta es <strong>${ej.respuesta}</strong>.</li>`;
+      htmlPasos += `<li><strong>${numFinal}. Resultado final:</strong> <strong>${ej.respuesta}</strong>.</li>`;
 
       return htmlPasos;
     }
@@ -955,8 +1019,11 @@
       cajaPista.classList.toggle("oculto");
     };
 
+    // Si abre el procedimiento detallado, pausa el avance automático para leer tranquilo
     btnProcedimiento.onclick = () => {
       if (!respondida) return;
+      cancelarAvanceAutomatico();
+      btnContinuarManual.classList.remove("oculto");
       const ej = rondaActual[indiceActual];
       const contenidoDetallado = construirProcedimientoDetallado(ej);
       cajaProcedimiento.innerHTML = `
@@ -966,14 +1033,7 @@
       cajaProcedimiento.classList.toggle("oculto");
     };
 
-    btnSiguiente.onclick = () => {
-      indiceActual++;
-      if (indiceActual < rondaActual.length) {
-        mostrarEjercicio();
-      } else {
-        mostrarResumenFinal();
-      }
-    };
+    btnContinuarManual.onclick = avanzarSiguientePregunta;
 
     function generarCodigoVerificacion(alumno, aula, nota, total, tiempoSeg) {
       const base = `${alumno}-${aula}-${nota}/${total}-${tiempoSeg}-${Date.now().toString().slice(-4)}`;
@@ -986,8 +1046,55 @@
       return `FC-${nota}${total}-${hex}`;
     }
 
+    // =========================================================
+    // MODAL DE AVISO FINAL Y GENERACIÓN DE CERTIFICADO
+    // =========================================================
+    const modalAvisoFinal = document.getElementById("modalAvisoFinal");
+    const inputCertNombre = document.getElementById("inputCertNombre");
+    const inputCertApellido = document.getElementById("inputCertApellido");
+
+    function abrirModalCertificado() {
+      const total = rondaActual.length;
+      document.getElementById("modalNivelTxt").textContent = etiquetaAulaActual;
+      document.getElementById("modalEstrellasTxt").textContent = progresoLocal.estrellas;
+      document.getElementById("modalRachaTxt").textContent = progresoLocal.racha;
+      document.getElementById("modalPuntosTxt").textContent = `${aciertos}/${total}`;
+
+      const partesNombre = (nombreEstudiante || "").trim().split(/\s+/);
+      inputCertNombre.value = partesNombre[0] || "";
+      inputCertApellido.value = partesNombre.slice(1).join(" ") || "";
+
+      modalAvisoFinal.classList.remove("oculto");
+      setTimeout(() => {
+        if (!inputCertNombre.value) inputCertNombre.focus();
+        else if (!inputCertApellido.value) inputCertApellido.focus();
+      }, 100);
+    }
+
+    document.getElementById("btnModalCancelar").onclick = () => {
+      modalAvisoFinal.classList.add("oculto");
+    };
+
+    document.getElementById("btnAbrirModalDiploma").onclick = abrirModalCertificado;
+
+    document.getElementById("btnModalGenerarCert").onclick = () => {
+      const nom = formatearNombre(inputCertNombre.value);
+      const ape = formatearNombre(inputCertApellido.value);
+
+      if (!nom) {
+        inputCertNombre.focus();
+        return;
+      }
+
+      const nombreCompletoCert = ape ? `${nom} ${ape}` : nom;
+      aplicarNombreEstudiante(nombreCompletoCert);
+      descargarDiplomaPNG(nombreCompletoCert);
+      modalAvisoFinal.classList.add("oculto");
+    };
+
     function mostrarResumenFinal() {
       detenerCronometro();
+      cancelarAvanceAutomatico();
       const total = rondaActual.length;
       document.getElementById("progresoRelleno").style.width = "100%";
       tarjetaEjercicio.classList.add("oculto");
@@ -998,7 +1105,6 @@
       const msgEspecial = document.getElementById("mensajeEspecial");
       const iconoResumen = document.getElementById("iconoResumen");
       const tituloResumen = document.getElementById("tituloResumen");
-      const btnDiploma = document.getElementById("btnDescargarDiploma");
       const btnRepasar = document.getElementById("btnRepasarErrores");
       const cajaCodigo = document.getElementById("cajaCodigoTarea");
 
@@ -1015,7 +1121,6 @@
         `<strong>${alumno}</strong>, obtuviste <strong>${aciertos} de ${total}</strong> aciertos en ${etiquetaAulaActual} (${subnivelActual}).`;
 
       msgEspecial.classList.add("oculto");
-      btnDiploma.classList.add("oculto");
       btnRepasar.classList.add("oculto");
       cajaCodigo.classList.add("oculto");
       document.getElementById("msgCopiado").classList.add("oculto");
@@ -1023,10 +1128,6 @@
       if (preguntasFalladas.length > 0) {
         document.getElementById("numFalladas").textContent = preguntasFalladas.length;
         btnRepasar.classList.remove("oculto");
-      }
-
-      if (aciertos / total >= 0.7) {
-        btnDiploma.classList.remove("oculto");
       }
 
       if (modoEvaluacion && !esRondaRepaso) {
@@ -1073,7 +1174,7 @@
         sonidoAcierto();
         iconoResumen.textContent = "👏🌟";
         tituloResumen.innerHTML = `¡Muy buen trabajo, <span class="nombre-destacado-resumen">${alumno}</span>!`;
-        msgEspecial.textContent = `¡Gran desempeño, ${alumno}! Ya puedes descargar tu Diploma de Honor.`;
+        msgEspecial.textContent = `¡Gran desempeño, ${alumno}! Ya puedes generar tu Diploma Oficial.`;
         msgEspecial.className = "mensaje-especial buen-trabajo-banner";
         msgEspecial.classList.remove("oculto");
       } else {
@@ -1083,15 +1184,20 @@
         msgEspecial.className = "mensaje-especial buen-trabajo-banner";
         msgEspecial.classList.remove("oculto");
       }
+
+      // Mostrar automáticamente el aviso modal al terminar las 10 preguntas
+      setTimeout(() => {
+        abrirModalCertificado();
+      }, 450);
     }
 
     // =========================================================
     // GENERACIÓN Y DESCARGA DEL DIPLOMA CON LA FIRMA DE FÉLIX COQUE
     // =========================================================
-    document.getElementById("btnDescargarDiploma").onclick = () => {
+    function descargarDiplomaPNG(nombreParaDiploma) {
       const canvas = document.getElementById("canvasDiploma");
       const ctx = canvas.getContext("2d");
-      const alumno = (nombreEstudiante || "Estudiante").toUpperCase();
+      const alumno = (nombreParaDiploma || nombreEstudiante || "Estudiante").toUpperCase();
       const total = rondaActual.length;
       const fecha = new Date().toLocaleDateString("es-EC", {
         year: "numeric",
@@ -1126,7 +1232,7 @@
       ctx.font = "25px Segoe UI, sans-serif";
       ctx.fillText("Se otorga el presente reconocimiento académico a:", 600, 255);
 
-      // Nombre del estudiante destacado
+      // Nombre y apellido del estudiante
       ctx.fillStyle = "#1d4ed8";
       ctx.font = "bold 50px Georgia, serif";
       ctx.fillText(alumno, 600, 335);
@@ -1198,7 +1304,7 @@
       enlace.download = `Diploma_MateInteractiva_${alumno.replace(/\s+/g, "_")}.png`;
       enlace.href = canvas.toDataURL("image/png");
       enlace.click();
-    };
+    }
 
     document.getElementById("btnRepasarErrores").onclick = () =>
       iniciarAula(claveAulaActual, etiquetaAulaActual, subnivelActual, esEscuela, true);
@@ -1226,6 +1332,7 @@
       iniciarAula(claveAulaActual, etiquetaAulaActual, subnivelActual, esEscuela, false);
 
     document.getElementById("btnVolver").onclick = () => {
+      cancelarAvanceAutomatico();
       detenerCronometro();
       limpiarCelebracion();
       ocultarTarjetasLaterales();
@@ -1234,6 +1341,7 @@
     };
 
     document.getElementById("btnVolverInicio").onclick = () => {
+      cancelarAvanceAutomatico();
       detenerCronometro();
       limpiarCelebracion();
       ocultarTarjetasLaterales();
