@@ -14,26 +14,30 @@
     🔇 Música: OFF
   </button>
 
-  <!-- Encabezado con fondo de figuras geométricas, fórmulas y tarjeta interactiva -->
+  <!-- Encabezado lleno de figuras geométricas, álgebra y trigonometría en color naranja -->
   <header class="encabezado-matematico">
     <div class="patron-matematico" aria-hidden="true">
-      <span>△</span><span>a² + b² = c²</span><span>⬡</span><span>π ≈ 3.1416</span><span>□</span>
+      <span>△</span><span>a² + b² = c²</span><span>⬡</span><span>sen²θ + cos²θ = 1</span><span>□</span>
       <span>x = (-b ± √Δ) / 2a</span><span>○</span><span>∑ xᵢ</span><span>📐</span><span>f(x) = mx + b</span>
-      <span>◇</span><span>sen²θ + cos²θ = 1</span><span>⏢</span><span>√(a·b)</span><span>△</span>
-      <span>logₐ(x·y)</span><span>⬡</span><span>A = π·r²</span><span>○</span><span>lim x→∞</span>
-      <span>3x + 5 = 20</span><span>□</span><span>V = ⁴⁄₃πr³</span><span>△</span><span>∞</span>
+      <span>◇</span><span>tan θ = sen θ / cos θ</span><span>⏢</span><span>√(a·b)</span><span>▲</span>
+      <span>logₐ(x·y) = logₐx + logₐy</span><span>⬢</span><span>A = π·r²</span><span>◯</span><span>lim x→∞</span>
+      <span>3x + 5 = 20</span><span>■</span><span>V = ⁴⁄₃πr³</span><span>⬟</span><span>(a + b)² = a² + 2ab + b²</span>
+      <span>📏</span><span>cos(2θ) = cos²θ - sen²θ</span><span>△</span><span>Δ = b² - 4ac</span><span>⬡</span>
+      <span>∫ f(x) dx</span><span>○</span><span>7 × 8 = 56</span><span>□</span><span>sen(30°) = ½</span>
+      <span>◇</span><span>√144 = 12</span><span>⏢</span><span>π ≈ 3.1416</span><span>▲</span>
+      <span>y = ax² + bx + c</span><span>⬢</span><span>P = 2πr</span><span>◯</span><span>e^(iπ) + 1 = 0</span>
     </div>
 
     <div class="tarjeta-titulo-interactiva" id="tarjetaTitulo">
-      <div class="iconos-geo-titulo">📐 △ ⬡ ○ □</div>
+      <div class="iconos-geo-titulo">📐 △ ⬡ ○ □ ◇ ⏢</div>
       <h1>Matemática Interactiva</h1>
       <p>Practica paso a paso desde Preparatoria (1.º EGB) hasta 3.º de Bachillerato (BGU)</p>
-      <span class="chip-interactivo">✨ Por Félix Coque · Explora · Resuelve · Aprende</span>
+      <span class="chip-interactivo">✨ Explora · Resuelve · Aprende</span>
     </div>
   </header>
 
   <main class="layout-general">
-    <!-- Panel Izquierdo: Mensaje motivador en AZUL FUERTE cuando acierta -->
+    <!-- Panel Izquierdo: Mensaje motivador en AZUL FUERTE en posición dinámica cuando acierta -->
     <aside class="panel-lateral panel-izquierdo" id="panelIzquierdo">
       <div class="tarjeta-feedback-lateral oculto" id="cardMotivacionAcierto">
         <div class="icono-lateral">🌟👏</div>
@@ -49,7 +53,7 @@
         <div class="grupo-nivel">
           <div class="cabecera-subnivel">
             <h2>🧸 Preparatoria</h2>
-            <span class="tag-edad">5 años · Jardín de infantes / Kinder</span>
+            <span class="tag-edad">5 años · Preparatoria</span>
           </div>
           <div class="grid-aulas" id="gridPreparatoria"></div>
         </div>
@@ -157,7 +161,7 @@
       </section>
     </div>
 
-    <!-- Panel Derecho: Mensaje de mentalidad de crecimiento en ROJO cuando se equivoca -->
+    <!-- Panel Derecho: Mensaje de mentalidad de crecimiento en ROJO en posición dinámica cuando se equivoca -->
     <aside class="panel-lateral panel-derecho" id="panelDerecho">
       <div class="tarjeta-feedback-lateral tarjeta-error-lateral oculto" id="cardMotivacionError">
         <div class="icono-lateral">💪🧠</div>
@@ -185,7 +189,6 @@
     let intervaloMelodia = null;
     let pasoNota = 0;
 
-    // Melodía alegre y suave en Do Mayor (frecuencias en Hz) para concentrarse y animarse
     const melodiaAlegre = [
       261.63, 329.63, 392.00, 523.25, 392.00, 329.63, 293.66, 349.23,
       440.00, 523.25, 440.00, 349.23, 329.63, 392.00, 493.88, 587.33,
@@ -234,7 +237,6 @@
         if (!musicaActiva) return;
         const freq = melodiaAlegre[pasoNota % melodiaAlegre.length];
         tocarNotaSuave(freq, 0.42, 0.045, "sine");
-        // Acompañamiento suave cada 4 notas
         if (pasoNota % 4 === 0) {
           tocarNotaSuave(freq / 2, 0.7, 0.03, "triangle");
         }
@@ -550,21 +552,61 @@
       return String(txt).trim().toLowerCase().replace(/\s+/g, "").replace(",", ".");
     }
 
+    // Ubica el mensaje en distintas alturas (arriba, centro, abajo) de su panel
     function mostrarMensajeLateral(esAcierto) {
       const esPequeno = gradosPequenos.includes(claveAulaActual);
       ocultarTarjetasLaterales();
+
+      // Posiciones verticales variadas (en px de margen superior dentro de la columna)
+      const desplazamientos = [0, 75, 155, 230, 310];
+      const margenAleatorio = desplazamientos[Math.floor(Math.random() * desplazamientos.length)];
 
       if (esAcierto) {
         const lista = esPequeno ? frasesAciertoPequenos : frasesAciertoGrandes;
         const frase = lista[Math.floor(Math.random() * lista.length)];
         textoMensajeAcierto.textContent = `"${frase}"`;
+        cardMotivacionAcierto.style.marginTop = margenAleatorio + "px";
         cardMotivacionAcierto.classList.remove("oculto");
       } else {
         const lista = esPequeno ? frasesErrorPequenos : frasesErrorGrandes;
         const frase = lista[Math.floor(Math.random() * lista.length)];
         textoMensajeError.textContent = `"${frase}"`;
+        cardMotivacionError.style.marginTop = margenAleatorio + "px";
         cardMotivacionError.classList.remove("oculto");
       }
+    }
+
+    // Explosión de luces y chispas brillantes tras cada respuesta correcta
+    function lanzarExplosionLuces() {
+      const capa = document.getElementById("capaCelebracion");
+      const coloresLuces = ["#fde047", "#38bdf8", "#f97316", "#4ade80", "#f43f5e", "#c084fc", "#ffffff"];
+      const centros = [
+        { x: 25, y: 38 },
+        { x: 50, y: 32 },
+        { x: 75, y: 40 }
+      ];
+
+      centros.forEach(centro => {
+        for (let i = 0; i < 22; i++) {
+          const luz = document.createElement("span");
+          luz.className = "chispa-luz";
+          const angulo = (Math.PI * 2 * i) / 22 + (Math.random() * 0.25);
+          const distancia = 70 + Math.random() * 140;
+          const dx = Math.cos(angulo) * distancia + "px";
+          const dy = Math.sin(angulo) * distancia + "px";
+          const color = coloresLuces[Math.floor(Math.random() * coloresLuces.length)];
+
+          luz.style.left = centro.x + "%";
+          luz.style.top = centro.y + "%";
+          luz.style.backgroundColor = color;
+          luz.style.boxShadow = `0 0 12px 4px ${color}`;
+          luz.style.setProperty("--dx", dx);
+          luz.style.setProperty("--dy", dy);
+
+          capa.appendChild(luz);
+          setTimeout(() => luz.remove(), 1100);
+        }
+      });
     }
 
     function verificarRespuesta() {
@@ -611,6 +653,7 @@
         cajaFeedback.className = "retroalimentacion correcta";
         cajaFeedback.innerHTML = `✅ <strong>¡Excelente!</strong> La respuesta es <strong>${ej.respuesta}</strong>.`;
         sonidoAcierto();
+        lanzarExplosionLuces();
       } else {
         cajaFeedback.className = "retroalimentacion incorrecta";
         cajaFeedback.innerHTML = `❌ <strong>Incorrecto.</strong> La respuesta correcta es <strong>${ej.respuesta}</strong>. Revisa el procedimiento detallado para comprender cómo se resuelve.`;
@@ -693,6 +736,7 @@
 
       if (aciertos === 10) {
         sonidoAcierto();
+        lanzarExplosionLuces();
         if (esEscuela) {
           iconoResumen.textContent = "🎈😊🎉";
           tituloResumen.textContent = "¡FELICITACIONES! ¡10 DE 10!";
@@ -706,6 +750,7 @@
           msgEspecial.textContent = "¡BIEN! Éxitos, sigue adelante 🚀";
           msgEspecial.className = "mensaje-especial colegio-perfecto";
           msgEspecial.classList.remove("oculto");
+          lanzarGlobosYCaritas();
         }
       } else if (aciertos >= 7) {
         iconoResumen.textContent = "👏";
@@ -718,9 +763,8 @@
 
     function lanzarGlobosYCaritas() {
       const capa = document.getElementById("capaCelebracion");
-      capa.innerHTML = "";
-      const simbolos = ["🎈", "😊", "🎉", "🥳", "⭐", "🎈", "😄"];
-      for (let i = 0; i < 36; i++) {
+      const simbolos = ["🎈", "😊", "🎉", "🥳", "⭐", "✨", "🎈", "😄", "🌟"];
+      for (let i = 0; i < 42; i++) {
         const el = document.createElement("span");
         el.className = "elemento-flotante";
         el.textContent = simbolos[i % simbolos.length];
