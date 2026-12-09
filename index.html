@@ -9,6 +9,11 @@
 <body>
   <div id="capaCelebracion" class="capa-celebracion"></div>
 
+  <!-- Botón flotante para activar o silenciar la música de fondo -->
+  <button id="btnMusica" class="btn-musica-flotante" title="Activar o silenciar música de fondo">
+    🔇 Música: OFF
+  </button>
+
   <!-- Encabezado con fondo de figuras geométricas, fórmulas y tarjeta interactiva -->
   <header class="encabezado-matematico">
     <div class="patron-matematico" aria-hidden="true">
@@ -171,7 +176,108 @@
 
   <script src="ejercicios.js"></script>
   <script>
-    // Estructura curricular oficial del Ecuador enlazada a las claves de ejercicios.js
+    // =========================================================
+    // SISTEMA DE MÚSICA AMBIENTAL ALEGRE Y EFECTOS DE SONIDO
+    // =========================================================
+    let audioCtx = null;
+    let musicaActiva = false;
+    let musicaPausadaManualmente = false;
+    let intervaloMelodia = null;
+    let pasoNota = 0;
+
+    // Melodía alegre y suave en Do Mayor (frecuencias en Hz) para concentrarse y animarse
+    const melodiaAlegre = [
+      261.63, 329.63, 392.00, 523.25, 392.00, 329.63, 293.66, 349.23,
+      440.00, 523.25, 440.00, 349.23, 329.63, 392.00, 493.88, 587.33,
+      523.25, 392.00, 329.63, 261.63
+    ];
+
+    const btnMusica = document.getElementById("btnMusica");
+
+    function asegurarAudioCtx() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+    }
+
+    function tocarNotaSuave(freq, duracion = 0.38, volumen = 0.045, tipo = "sine") {
+      if (!audioCtx || !musicaActiva) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = tipo;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(volumen, audioCtx.currentTime + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + duracion);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duracion);
+    }
+
+    function iniciarMusicaFondo() {
+      if (musicaPausadaManualmente) return;
+      asegurarAudioCtx();
+      if (musicaActiva) return;
+
+      musicaActiva = true;
+      btnMusica.textContent = "🎵 Música: ON";
+      btnMusica.classList.add("activa");
+
+      intervaloMelodia = setInterval(() => {
+        if (!musicaActiva) return;
+        const freq = melodiaAlegre[pasoNota % melodiaAlegre.length];
+        tocarNotaSuave(freq, 0.42, 0.045, "sine");
+        // Acompañamiento suave cada 4 notas
+        if (pasoNota % 4 === 0) {
+          tocarNotaSuave(freq / 2, 0.7, 0.03, "triangle");
+        }
+        pasoNota++;
+      }, 480);
+    }
+
+    function detenerMusicaFondo() {
+      musicaActiva = false;
+      clearInterval(intervaloMelodia);
+      btnMusica.textContent = "🔇 Música: OFF";
+      btnMusica.classList.remove("activa");
+    }
+
+    btnMusica.onclick = () => {
+      if (musicaActiva) {
+        musicaPausadaManualmente = true;
+        detenerMusicaFondo();
+      } else {
+        musicaPausadaManualmente = false;
+        iniciarMusicaFondo();
+      }
+    };
+
+    function sonidoAcierto() {
+      if (!musicaActiva) return;
+      asegurarAudioCtx();
+      [523.25, 659.25, 783.99, 1046.50].forEach((f, i) => {
+        setTimeout(() => tocarNotaSuave(f, 0.25, 0.08, "triangle"), i * 90);
+      });
+    }
+
+    function sonidoError() {
+      if (!musicaActiva) return;
+      asegurarAudioCtx();
+      [329.63, 277.18].forEach((f, i) => {
+        setTimeout(() => tocarNotaSuave(f, 0.28, 0.06, "sine"), i * 140);
+      });
+    }
+
+    // =========================================================
+    // ESTRUCTURA EDUCATIVA DEL ECUADOR (EGB Y BGU)
+    // =========================================================
     const estructuraEcuador = [
       {
         contenedorId: "gridPreparatoria",
@@ -302,7 +408,10 @@
             <strong>${aula.etiqueta}</strong>
             <small>${aula.sub}</small>
           `;
-          btn.onclick = () => iniciarAula(aula.clave, aula.etiqueta, grupo.subnivel, grupo.esEscuela);
+          btn.onclick = () => {
+            iniciarMusicaFondo();
+            iniciarAula(aula.clave, aula.etiqueta, grupo.subnivel, grupo.esEscuela);
+          };
           contenedor.appendChild(btn);
         });
       });
@@ -501,9 +610,11 @@
         document.getElementById("contadorAciertos").textContent = aciertos;
         cajaFeedback.className = "retroalimentacion correcta";
         cajaFeedback.innerHTML = `✅ <strong>¡Excelente!</strong> La respuesta es <strong>${ej.respuesta}</strong>.`;
+        sonidoAcierto();
       } else {
         cajaFeedback.className = "retroalimentacion incorrecta";
         cajaFeedback.innerHTML = `❌ <strong>Incorrecto.</strong> La respuesta correcta es <strong>${ej.respuesta}</strong>. Revisa el procedimiento detallado para comprender cómo se resuelve.`;
+        sonidoError();
       }
 
       mostrarMensajeLateral(esCorrecta);
@@ -581,6 +692,7 @@
       msgEspecial.classList.add("oculto");
 
       if (aciertos === 10) {
+        sonidoAcierto();
         if (esEscuela) {
           iconoResumen.textContent = "🎈😊🎉";
           tituloResumen.textContent = "¡FELICITACIONES! ¡10 DE 10!";
