@@ -40,7 +40,9 @@
     </section>
   </main>
 
-  <script src="ejercicios.js"></script>
+  <script>
+  document.write('<script src="ejercicios.js?v=' + new Date().getTime() + '"><\/script>');
+  </script>
   <script>
     const gradosEscuela = ["1.º Grado", "2.º Grado", "3.º Grado", "4.º Grado", "5.º Grado", "6.º Grado", "7.º Grado"];
     const gradosColegio = ["8.º Grado", "9.º Grado", "10.º Grado", "1.º Bachillerato", "2.º Bachillerato", "3.º Bachillerato"];
