@@ -1,19 +1,255 @@
-body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #f0f4f8; margin: 0; color: #1e293b; }
-header { background: #2563eb; color: white; text-align: center; padding: 2rem 1rem; }
-header h1 { margin: 0; font-size: 2.2rem; }
-.btn-manual { background: #fbbf24; color: #1e293b; border: none; padding: 8px 16px; border-radius: 20px; font-weight: bold; cursor: pointer; margin-top: 10px; }
-main { max-width: 960px; margin: 2rem auto; padding: 0 1rem; }
-.selector-bloque { background: white; padding: 1.5rem; border-radius: 12px; margin-bottom: 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
-.grid-grados { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: 1rem; }
-.btn-grado { padding: 16px; font-size: 1.05rem; font-weight: bold; border: none; border-radius: 10px; cursor: pointer; color: white; transition: transform 0.15s; }
-.btn-grado:hover { transform: scale(1.03); }
-.escuela { background: #10b981; }
-.colegio { background: #6366f1; }
-.oculto { display: none; }
-.cabecera-grado { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
-.btn-volver { background: #475569; color: white; border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: bold; }
-.tarjeta-ejercicio, .caja-blanca { background: white; padding: 1.5rem; border-radius: 12px; margin-bottom: 1.2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
-.quiz-box input { padding: 8px; font-size: 1rem; border: 2px solid #cbd5e1; border-radius: 6px; margin-right: 8px; }
-.quiz-box button { padding: 9px 16px; background: #2563eb; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; }
-.feedback { font-weight: bold; margin-top: 8px; }
-.iframe-container iframe { width: 100%; min-height: 400px; border: none; border-radius: 8px; }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #f0f4f8;
+  color: #1e293b;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  background: linear-gradient(135deg, #1e3a8a, #2563eb);
+  color: white;
+  text-align: center;
+  padding: 2rem 1rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+  font-size: 2.2rem;
+  margin-bottom: 0.4rem;
+}
+
+header p {
+  font-size: 1.05rem;
+  opacity: 0.92;
+  margin-bottom: 1rem;
+}
+
+.btn-manual {
+  background-color: rgba(255, 255, 255, 0.18);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  padding: 0.5rem 1.1rem;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background 0.2s;
+}
+
+.btn-manual:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+main {
+  max-width: 960px;
+  width: 100%;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  flex: 1;
+}
+
+.selector-bloque {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.8rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.selector-bloque h2 {
+  font-size: 1.3rem;
+  margin-bottom: 1.1rem;
+  color: #0f172a;
+}
+
+.grid-grados {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+  gap: 0.85rem;
+}
+
+.btn-grado {
+  padding: 0.9rem 0.6rem;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: white;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.btn-grado:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn-grado.escuela {
+  background-color: #0ea5e9;
+}
+
+.btn-grado.colegio {
+  background-color: #6366f1;
+}
+
+.oculto {
+  display: none !important;
+}
+
+.cabecera-grado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.btn-volver {
+  background-color: #475569;
+  color: white;
+  border: none;
+  padding: 0.6rem 1.1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-volver:hover {
+  background-color: #334155;
+}
+
+.tarjeta-ejercicio, .caja-blanca {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.3rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.tarjeta-ejercicio h3 {
+  color: #1e3a8a;
+  margin-bottom: 0.4rem;
+}
+
+.quiz-box {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+.enunciado {
+  font-size: 1.05rem;
+  margin-bottom: 0.6rem;
+}
+
+.acciones-ejercicio {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.quiz-box input[type="text"] {
+  padding: 0.55rem 0.8rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 1rem;
+  width: 180px;
+}
+
+.btn-comprobar, .quiz-box button:not(.btn-procedimiento) {
+  background-color: #16a34a;
+  color: white;
+  border: none;
+  padding: 0.58rem 1.1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-comprobar:hover {
+  background-color: #15803d;
+}
+
+.btn-procedimiento {
+  background-color: #f0f4ff;
+  color: #1a56db;
+  border: 1px solid #bcd0ff;
+  padding: 0.58rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+}
+
+.btn-procedimiento:hover {
+  background-color: #dce6ff;
+}
+
+.feedback {
+  margin-top: 0.7rem;
+  font-weight: 600;
+}
+
+.caja-procedimiento {
+  margin-top: 14px;
+  padding: 14px 16px;
+  background-color: #f8fafc;
+  border-left: 4px solid #1a56db;
+  border-radius: 6px;
+  color: #1e293b;
+  font-size: 0.95rem;
+}
+
+.caja-procedimiento h4 {
+  margin: 0 0 8px 0;
+  color: #1e3a8a;
+  font-size: 1rem;
+}
+
+.caja-procedimiento ol {
+  margin: 0 0 10px 0;
+  padding-left: 20px;
+}
+
+.caja-procedimiento li {
+  margin-bottom: 6px;
+  line-height: 1.45;
+}
+
+.respuesta-final {
+  margin: 8px 0 0 0;
+  padding-top: 8px;
+  border-top: 1px dashed #cbd5e1;
+  color: #15803d;
+}
+
+.respuesta-final span {
+  background-color: #dcfce7;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.footer-autor {
+  text-align: center;
+  padding: 1.2rem 1rem;
+  margin-top: 2rem;
+  background-color: #e2e8f0;
+  color: #475569;
+  font-size: 0.92rem;
+  border-top: 1px solid #cbd5e1;
+}
+
+.footer-autor strong {
+  color: #1e3a8a;
+}

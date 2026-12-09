@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MateInteractiva - Escuela y Colegio</title>
-  <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="estilos.css?v=3">
 </head>
 <body>
   <header>
@@ -34,11 +34,15 @@
 
     <section id="zona-manual" class="oculto caja-blanca">
       <h2>📖 Manual Rápido de Uso</h2>
-      <p><strong>Para estudiantes:</strong> Haz clic en tu grado, elige un tema y resuelve los ejercicios interactivos directamente en pantalla. No necesitas registrarte.</p>
-      <p><strong>Para docentes (cómo agregar ejercicios):</strong> Abre el archivo <code>ejercicios.js</code> en tu computadora, busca el grado deseado y agrega un nuevo bloque con el título y el enlace o pregunta. Guarda y sincroniza con GitHub.</p>
+      <p><strong>Para estudiantes:</strong> Haz clic en tu grado, resuelve los ejercicios interactivos y presiona <em>Comprobar</em>. Si necesitas ayuda o quieres revisar cómo se resuelve paso a paso, haz clic en <strong>📖 Ver procedimiento</strong>.</p>
+      <p><strong>Para docentes (cómo agregar ejercicios):</strong> Abre el archivo <code>ejercicios.js</code> en tu computadora, busca el grado deseado y agrega un nuevo bloque con el título, pregunta, respuesta, pista y procedimiento. Guarda y sincroniza con GitHub Desktop.</p>
       <button class="btn-volver" onclick="volverInicio()">Cerrar Manual</button>
     </section>
   </main>
+
+  <footer class="footer-autor">
+    <p>© 2026 <strong>MateInteractiva</strong> | Desarrollado por: <strong>Félix Coque</strong></p>
+  </footer>
 
   <script>
   document.write('<script src="ejercicios.js?v=' + new Date().getTime() + '"><\/script>');
@@ -82,12 +86,27 @@
         let contenidoHTML = `<h3>${index + 1}. ${act.titulo}</h3><p>${act.descripcion}</p>`;
         
         if (act.tipo === "pregunta") {
+          let pasosHTML = "";
+          if (act.procedimiento && act.procedimiento.length > 0) {
+            pasosHTML = "<ol>" + act.procedimiento.map(paso => `<li>${paso}</li>`).join("") + "</ol>";
+          } else {
+            pasosHTML = `<p>${act.pista || "Aplica las operaciones básicas indicadas en el enunciado."}</p>`;
+          }
+
           contenidoHTML += `
             <div class="quiz-box">
               <p class="enunciado"><strong>Resuelve:</strong> ${act.pregunta}</p>
-              <input type="text" id="resp-${index}" placeholder="Tu respuesta...">
-              <button onclick="verificarRespuesta('${grado}', ${index})">Comprobar</button>
+              <div class="acciones-ejercicio">
+                <input type="text" id="resp-${index}" placeholder="Tu respuesta...">
+                <button class="btn-comprobar" onclick="verificarRespuesta('${grado}', ${index})">Comprobar</button>
+                <button type="button" class="btn-procedimiento" id="btn-proc-${index}" onclick="alternarProcedimiento(${index})">📖 Ver procedimiento</button>
+              </div>
               <p id="feedback-${index}" class="feedback"></p>
+              <div id="proc-${index}" class="caja-procedimiento oculto">
+                <h4>📝 Resolución paso a paso:</h4>
+                ${pasosHTML}
+                <p class="respuesta-final"><strong>✅ Respuesta correcta:</strong> <span>${act.respuesta}</span></p>
+              </div>
             </div>`;
         } else if (act.tipo === "iframe") {
           contenidoHTML += `<div class="iframe-container">${act.codigoEmbed}</div>`;
@@ -107,6 +126,20 @@
       } else {
         fb.textContent = `❌ Intenta de nuevo. Pista: ${act.pista || "Revisa tu cálculo."}`;
         fb.style.color = "#d93025";
+      }
+    }
+
+    function alternarProcedimiento(index) {
+      const caja = document.getElementById(`proc-${index}`);
+      const btn = document.getElementById(`btn-proc-${index}`);
+      const estaOculto = caja.classList.contains("oculto");
+      
+      if (estaOculto) {
+        caja.classList.remove("oculto");
+        btn.textContent = "🔼 Ocultar procedimiento";
+      } else {
+        caja.classList.add("oculto");
+        btn.textContent = "📖 Ver procedimiento";
       }
     }
 
