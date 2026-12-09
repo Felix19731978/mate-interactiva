@@ -1,157 +1,446 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MateInteractiva - Escuela y Colegio</title>
-  <link rel="stylesheet" href="estilos.css?v=3">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Matemática Interactiva — Primaria y Bachillerato</title>
+  <link rel="stylesheet" href="estilos.css" />
 </head>
 <body>
-  <header>
-    <h1>🧮 MateInteractiva</h1>
-    <p>Selecciona tu grado o curso para empezar a practicar</p>
-    <button class="btn-manual" onclick="mostrarManual()">📖 Ver Manual de Uso</button>
+  <div id="capaCelebracion" class="capa-celebracion"></div>
+
+  <header class="encabezado">
+    <div class="contenedor-header">
+      <h1>📐 Matemática Interactiva</h1>
+      <p>Practica paso a paso desde 1.º Grado hasta 3.º de Bachillerato</p>
+    </div>
   </header>
 
-  <main>
-    <section class="selector-bloque">
-      <h2>🏫 Escuela (Educación Básica)</h2>
-      <div class="grid-grados" id="botones-escuela"></div>
-    </section>
-
-    <section class="selector-bloque">
-      <h2>🎓 Colegio (Básica Superior y Bachillerato)</h2>
-      <div class="grid-grados" id="botones-colegio"></div>
-    </section>
-
-    <section id="zona-ejercicios" class="oculto">
-      <div class="cabecera-grado">
-        <h2 id="titulo-grado-seleccionado"></h2>
-        <button class="btn-volver" onclick="volverInicio()">⬅ Cambiar de grado</button>
+  <main class="contenedor-principal">
+    <!-- Panel de selección de nivel y aula -->
+    <section class="panel-seleccion" id="panelSeleccion">
+      <div class="grupo-nivel">
+        <h2>🎒 Educación General Básica (Escuela)</h2>
+        <div class="grid-aulas" id="gridEscuela"></div>
       </div>
-      <div id="lista-ejercicios"></div>
+
+      <div class="grupo-nivel">
+        <h2>🎓 Bachillerato (Colegio)</h2>
+        <div class="grid-aulas" id="gridColegio"></div>
+      </div>
     </section>
 
-    <section id="zona-manual" class="oculto caja-blanca">
-      <h2>📖 Manual Rápido de Uso</h2>
-      <p><strong>Para estudiantes:</strong> Haz clic en tu grado, resuelve los ejercicios interactivos y presiona <em>Comprobar</em>. Si necesitas ayuda o quieres revisar cómo se resuelve paso a paso, haz clic en <strong>📖 Ver procedimiento</strong>.</p>
-      <p><strong>Para docentes (cómo agregar ejercicios):</strong> Abre el archivo <code>ejercicios.js</code> en tu computadora, busca el grado deseado y agrega un nuevo bloque con el título, pregunta, respuesta, pista y procedimiento. Guarda y sincroniza con GitHub Desktop.</p>
-      <button class="btn-volver" onclick="volverInicio()">Cerrar Manual</button>
+    <!-- Área de práctica (10 preguntas aleatorias por intento) -->
+    <section class="panel-practica oculto" id="panelPractica">
+      <div class="barra-superior">
+        <button class="btn-volver" id="btnVolver">← Cambiar de aula</button>
+        <div class="info-aula">
+          <span class="badge-nivel" id="badgeNivel">Escuela</span>
+          <h2 id="tituloAula">1.º Grado</h2>
+        </div>
+        <div class="marcador">
+          <span>Pregunta <strong id="numPregunta">1</strong> / 10</span>
+          <span class="sep">|</span>
+          <span>Aciertos: <strong id="contadorAciertos">0</strong></span>
+        </div>
+      </div>
+
+      <div class="barra-progreso">
+        <div class="progreso-relleno" id="progresoRelleno"></div>
+      </div>
+
+      <article class="tarjeta-ejercicio" id="tarjetaEjercicio">
+        <span class="etiqueta-tema" id="temaEjercicio">Tema</span>
+        <p class="descripcion-ejercicio" id="descEjercicio">Descripción</p>
+        <h3 class="pregunta-texto" id="preguntaTexto">¿Cuánto es 2 + 2?</h3>
+
+        <!-- Entrada por teclado (4.º Grado en adelante) -->
+        <div class="zona-respuesta" id="zonaInputTexto">
+          <input
+            type="text"
+            id="inputRespuesta"
+            placeholder="Escribe tu respuesta aquí..."
+            autocomplete="off"
+          />
+          <button class="btn-principal" id="btnVerificar">Verificar</button>
+        </div>
+
+        <!-- Selector visual de opciones sin edición (1.º, 2.º y 3.º Grado) -->
+        <div class="zona-opciones oculto" id="zonaOpciones">
+          <p class="instruccion-opciones">👆 Toca la respuesta correcta:</p>
+          <div class="grid-opciones" id="gridOpciones"></div>
+          <button class="btn-principal btn-verificar-opcion" id="btnVerificarOpcion" disabled>
+            Verificar respuesta
+          </button>
+        </div>
+
+        <div class="retroalimentacion oculto" id="cajaFeedback"></div>
+
+        <div class="acciones-apoyo">
+          <button class="btn-secundario" id="btnPista">💡 Ver pista</button>
+          <button class="btn-secundario oculto" id="btnProcedimiento">📖 Ver procedimiento</button>
+          <button class="btn-siguiente oculto" id="btnSiguiente">Siguiente pregunta →</button>
+        </div>
+
+        <div class="caja-apoyo oculto" id="cajaPista"></div>
+        <div class="caja-apoyo caja-proc oculto" id="cajaProcedimiento"></div>
+      </article>
+
+      <!-- Pantalla de resultados al completar las 10 preguntas -->
+      <div class="tarjeta-resumen oculto" id="tarjetaResumen">
+        <div id="iconoResumen" class="icono-resumen">🏆</div>
+        <h2 id="tituloResumen">¡Intento completado!</h2>
+        <p class="puntaje-final" id="textoPuntaje">Obtuviste 10 de 10 aciertos</p>
+        <div id="mensajeEspecial" class="mensaje-especial oculto"></div>
+        <div class="botones-resumen">
+          <button class="btn-principal" id="btnNuevoIntento">🔄 Nuevo intento (10 preguntas nuevas)</button>
+          <button class="btn-secundario" id="btnVolverInicio">🏫 Elegir otra aula</button>
+        </div>
+      </div>
     </section>
   </main>
 
-  <footer class="footer-autor">
-    <p>© 2026 <strong>MateInteractiva</strong> | Desarrollado por: <strong>Félix Coque</strong></p>
-  </footer>
-
+  <script src="ejercicios.js"></script>
   <script>
-  document.write('<script src="ejercicios.js?v=' + new Date().getTime() + '"><\/script>');
-  </script>
-  <script>
-    const gradosEscuela = ["1.º Grado", "2.º Grado", "3.º Grado", "4.º Grado", "5.º Grado", "6.º Grado", "7.º Grado"];
-    const gradosColegio = ["8.º Grado", "9.º Grado", "10.º Grado", "1.º Bachillerato", "2.º Bachillerato", "3.º Bachillerato"];
+    const aulasEscuela = [
+      "1.º Grado", "2.º Grado", "3.º Grado", "4.º Grado",
+      "5.º Grado", "6.º Grado", "7.º Grado", "8.º Grado",
+      "9.º Grado", "10.º Grado"
+    ];
+    const aulasColegio = [
+      "1.º Bachillerato", "2.º Bachillerato", "3.º Bachillerato"
+    ];
+    const gradosOpcionMultiple = ["1.º Grado", "2.º Grado", "3.º Grado"];
 
-    function crearBotones(lista, contenedorId, claseColor) {
-      const contenedor = document.getElementById(contenedorId);
-      lista.forEach(grado => {
+    let aulaActual = "";
+    let esEscuela = true;
+    let rondaActual = [];
+    let indiceActual = 0;
+    let aciertos = 0;
+    let respondida = false;
+    let opcionSeleccionada = null;
+
+    const panelSeleccion = document.getElementById("panelSeleccion");
+    const panelPractica = document.getElementById("panelPractica");
+    const gridEscuela = document.getElementById("gridEscuela");
+    const gridColegio = document.getElementById("gridColegio");
+    const tarjetaEjercicio = document.getElementById("tarjetaEjercicio");
+    const tarjetaResumen = document.getElementById("tarjetaResumen");
+
+    const zonaInputTexto = document.getElementById("zonaInputTexto");
+    const inputRespuesta = document.getElementById("inputRespuesta");
+    const btnVerificar = document.getElementById("btnVerificar");
+
+    const zonaOpciones = document.getElementById("zonaOpciones");
+    const gridOpciones = document.getElementById("gridOpciones");
+    const btnVerificarOpcion = document.getElementById("btnVerificarOpcion");
+
+    const cajaFeedback = document.getElementById("cajaFeedback");
+    const cajaPista = document.getElementById("cajaPista");
+    const cajaProcedimiento = document.getElementById("cajaProcedimiento");
+    const btnPista = document.getElementById("btnPista");
+    const btnProcedimiento = document.getElementById("btnProcedimiento");
+    const btnSiguiente = document.getElementById("btnSiguiente");
+
+    function renderizarAulas() {
+      aulasEscuela.forEach(grado => {
         const btn = document.createElement("button");
-        btn.className = `btn-grado ${claseColor}`;
-        btn.textContent = grado;
-        btn.onclick = () => abrirGrado(grado);
-        contenedor.appendChild(btn);
+        btn.className = "btn-aula escuela";
+        btn.innerHTML = `<span class="icono-aula">📘</span><strong>${grado}</strong><small>50 ejercicios</small>`;
+        btn.onclick = () => iniciarAula(grado, true);
+        gridEscuela.appendChild(btn);
+      });
+
+      aulasColegio.forEach(curso => {
+        const btn = document.createElement("button");
+        btn.className = "btn-aula colegio";
+        btn.innerHTML = `<span class="icono-aula">🎓</span><strong>${curso}</strong><small>50 ejercicios</small>`;
+        btn.onclick = () => iniciarAula(curso, false);
+        gridColegio.appendChild(btn);
       });
     }
 
-    crearBotones(gradosEscuela, "botones-escuela", "escuela");
-    crearBotones(gradosColegio, "botones-colegio", "colegio");
-
-    function abrirGrado(grado) {
-      document.querySelectorAll(".selector-bloque, #zona-manual").forEach(el => el.classList.add("oculto"));
-      const zona = document.getElementById("zona-ejercicios");
-      zona.classList.remove("oculto");
-      document.getElementById("titulo-grado-seleccionado").textContent = `Ejercicios de ${grado}`;
-      
-      const contenedor = document.getElementById("lista-ejercicios");
-      contenedor.innerHTML = "";
-      const actividades = baseDatosEjercicios[grado] || [];
-
-      if (actividades.length === 0) {
-        contenedor.innerHTML = "<p class='caja-blanca'>Pronto agregaremos ejercicios para este grado.</p>";
-        return;
+    function seleccionarAleatorios(lista, cantidad) {
+      const copia = [...lista];
+      for (let i = copia.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copia[i], copia[j]] = [copia[j], copia[i]];
       }
+      return copia.slice(0, cantidad);
+    }
 
-      actividades.forEach((act, index) => {
-        const tarjeta = document.createElement("div");
-        tarjeta.className = "tarjeta-ejercicio";
-        let contenidoHTML = `<h3>${index + 1}. ${act.titulo}</h3><p>${act.descripcion}</p>`;
-        
-        if (act.tipo === "pregunta") {
-          let pasosHTML = "";
-          if (act.procedimiento && act.procedimiento.length > 0) {
-            pasosHTML = "<ol>" + act.procedimiento.map(paso => `<li>${paso}</li>`).join("") + "</ol>";
-          } else {
-            pasosHTML = `<p>${act.pista || "Aplica las operaciones básicas indicadas en el enunciado."}</p>`;
-          }
+    function generarOpcionesMultiples(respuestaCorrecta) {
+      const correctaStr = String(respuestaCorrecta).trim();
+      const num = Number(correctaStr);
+      const opciones = new Set([correctaStr]);
 
-          contenidoHTML += `
-            <div class="quiz-box">
-              <p class="enunciado"><strong>Resuelve:</strong> ${act.pregunta}</p>
-              <div class="acciones-ejercicio">
-                <input type="text" id="resp-${index}" placeholder="Tu respuesta...">
-                <button class="btn-comprobar" onclick="verificarRespuesta('${grado}', ${index})">Comprobar</button>
-                <button type="button" class="btn-procedimiento" id="btn-proc-${index}" onclick="alternarProcedimiento(${index})">📖 Ver procedimiento</button>
-              </div>
-              <p id="feedback-${index}" class="feedback"></p>
-              <div id="proc-${index}" class="caja-procedimiento oculto">
-                <h4>📝 Resolución paso a paso:</h4>
-                ${pasosHTML}
-                <p class="respuesta-final"><strong>✅ Respuesta correcta:</strong> <span>${act.respuesta}</span></p>
-              </div>
-            </div>`;
-        } else if (act.tipo === "iframe") {
-          contenidoHTML += `<div class="iframe-container">${act.codigoEmbed}</div>`;
+      if (!isNaN(num)) {
+        const candidatos = [
+          num + 1,
+          num - 1,
+          num + 2,
+          num - 2,
+          num + 3,
+          num + 5,
+          num + 10,
+          Math.max(0, num - 3),
+          Math.max(0, num - 4)
+        ].filter(n => n >= 0 && String(n) !== correctaStr);
+
+        for (let i = candidatos.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [candidatos[i], candidatos[j]] = [candidatos[j], candidatos[i]];
         }
-        tarjeta.innerHTML = contenidoHTML;
-        contenedor.appendChild(tarjeta);
-      });
+
+        for (const c of candidatos) {
+          if (opciones.size < 4) opciones.add(String(c));
+        }
+        let extra = num + 4;
+        while (opciones.size < 4) {
+          opciones.add(String(extra++));
+        }
+      } else {
+        ["5", "8", "10", "12"].forEach(f => {
+          if (opciones.size < 4) opciones.add(f);
+        });
+      }
+
+      const arr = Array.from(opciones);
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
     }
 
-    function verificarRespuesta(grado, index) {
-      const act = baseDatosEjercicios[grado][index];
-      const valor = document.getElementById(`resp-${index}`).value.trim().toLowerCase();
-      const fb = document.getElementById(`feedback-${index}`);
-      if (valor === act.respuesta.toLowerCase()) {
-        fb.textContent = "✅ ¡Excelente! Respuesta correcta.";
-        fb.style.color = "green";
+    function iniciarAula(nombreAula, nivelEscuela) {
+      aulaActual = nombreAula;
+      esEscuela = nivelEscuela;
+      const banco = baseDatosEjercicios[nombreAula] || [];
+      rondaActual = seleccionarAleatorios(banco, 10);
+      indiceActual = 0;
+      aciertos = 0;
+
+      document.getElementById("badgeNivel").textContent = esEscuela ? "Escuela" : "Colegio";
+      document.getElementById("badgeNivel").className = "badge-nivel " + (esEscuela ? "escuela" : "colegio");
+      document.getElementById("tituloAula").textContent = nombreAula;
+
+      panelSeleccion.classList.add("oculto");
+      panelPractica.classList.remove("oculto");
+      tarjetaResumen.classList.add("oculto");
+      tarjetaEjercicio.classList.remove("oculto");
+      limpiarCelebracion();
+
+      mostrarEjercicio();
+    }
+
+    function mostrarEjercicio() {
+      respondida = false;
+      opcionSeleccionada = null;
+      const ej = rondaActual[indiceActual];
+
+      document.getElementById("numPregunta").textContent = indiceActual + 1;
+      document.getElementById("contadorAciertos").textContent = aciertos;
+      document.getElementById("progresoRelleno").style.width = `${(indiceActual / 10) * 100}%`;
+
+      document.getElementById("temaEjercicio").textContent = ej.titulo;
+      document.getElementById("descEjercicio").textContent = ej.descripcion;
+      document.getElementById("preguntaTexto").textContent = ej.pregunta;
+
+      cajaFeedback.classList.add("oculto");
+      cajaPista.classList.add("oculto");
+      cajaProcedimiento.classList.add("oculto");
+      btnProcedimiento.classList.add("oculto");
+      btnSiguiente.classList.add("oculto");
+
+      if (gradosOpcionMultiple.includes(aulaActual)) {
+        zonaInputTexto.classList.add("oculto");
+        zonaOpciones.classList.remove("oculto");
+        gridOpciones.innerHTML = "";
+        btnVerificarOpcion.disabled = true;
+
+        const opciones = generarOpcionesMultiples(ej.respuesta);
+        opciones.forEach(op => {
+          const btnOp = document.createElement("button");
+          btnOp.type = "button";
+          btnOp.className = "btn-opcion";
+          btnOp.textContent = op;
+          btnOp.onclick = () => {
+            if (respondida) return;
+            document.querySelectorAll(".btn-opcion").forEach(b => b.classList.remove("seleccionada"));
+            btnOp.classList.add("seleccionada");
+            opcionSeleccionada = op;
+            btnVerificarOpcion.disabled = false;
+          };
+          gridOpciones.appendChild(btnOp);
+        });
       } else {
-        fb.textContent = `❌ Intenta de nuevo. Pista: ${act.pista || "Revisa tu cálculo."}`;
-        fb.style.color = "#d93025";
+        zonaOpciones.classList.add("oculto");
+        zonaInputTexto.classList.remove("oculto");
+        inputRespuesta.value = "";
+        inputRespuesta.disabled = false;
+        btnVerificar.disabled = false;
+        inputRespuesta.focus();
       }
     }
 
-    function alternarProcedimiento(index) {
-      const caja = document.getElementById(`proc-${index}`);
-      const btn = document.getElementById(`btn-proc-${index}`);
-      const estaOculto = caja.classList.contains("oculto");
-      
-      if (estaOculto) {
-        caja.classList.remove("oculto");
-        btn.textContent = "🔼 Ocultar procedimiento";
+    function normalizar(txt) {
+      return String(txt).trim().toLowerCase().replace(/\s+/g, "").replace(",", ".");
+    }
+
+    function verificarRespuesta() {
+      if (respondida) return;
+      const ej = rondaActual[indiceActual];
+      const esOpcionMultiple = gradosOpcionMultiple.includes(aulaActual);
+
+      let valorUsuario = "";
+      if (esOpcionMultiple) {
+        if (opcionSeleccionada === null) return;
+        valorUsuario = normalizar(opcionSeleccionada);
       } else {
-        caja.classList.add("oculto");
-        btn.textContent = "📖 Ver procedimiento";
+        valorUsuario = normalizar(inputRespuesta.value);
+        if (!valorUsuario) {
+          inputRespuesta.focus();
+          return;
+        }
+      }
+
+      respondida = true;
+      const correcta = normalizar(ej.respuesta);
+      const esCorrecta = valorUsuario === correcta;
+
+      if (esOpcionMultiple) {
+        btnVerificarOpcion.disabled = true;
+        document.querySelectorAll(".btn-opcion").forEach(btn => {
+          btn.disabled = true;
+          const valBtn = normalizar(btn.textContent);
+          if (valBtn === correcta) {
+            btn.classList.add("opcion-correcta");
+          } else if (btn.classList.contains("seleccionada") && !esCorrecta) {
+            btn.classList.add("opcion-incorrecta");
+          }
+        });
+      } else {
+        inputRespuesta.disabled = true;
+        btnVerificar.disabled = true;
+      }
+
+      cajaFeedback.classList.remove("oculto");
+      if (esCorrecta) {
+        aciertos++;
+        document.getElementById("contadorAciertos").textContent = aciertos;
+        cajaFeedback.className = "retroalimentacion correcta";
+        cajaFeedback.innerHTML = `✅ <strong>¡Excelente!</strong> La respuesta es <strong>${ej.respuesta}</strong>.`;
+      } else {
+        cajaFeedback.className = "retroalimentacion incorrecta";
+        cajaFeedback.innerHTML = `❌ <strong>Incorrecto.</strong> La respuesta correcta es <strong>${ej.respuesta}</strong>.`;
+      }
+
+      btnProcedimiento.classList.remove("oculto");
+
+      btnSiguiente.textContent = indiceActual === 9 ? "Ver resultado final 🏆" : "Siguiente pregunta →";
+      btnSiguiente.classList.remove("oculto");
+    }
+
+    btnVerificar.onclick = verificarRespuesta;
+    btnVerificarOpcion.onclick = verificarRespuesta;
+
+    inputRespuesta.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") verificarRespuesta();
+    });
+
+    btnPista.onclick = () => {
+      const ej = rondaActual[indiceActual];
+      cajaPista.innerHTML = `<strong>💡 Pista:</strong> ${ej.pista}`;
+      cajaPista.classList.toggle("oculto");
+    };
+
+    btnProcedimiento.onclick = () => {
+      if (!respondida) return;
+      const ej = rondaActual[indiceActual];
+      const pasos = ej.procedimiento.map((p, i) => `<li><strong>Paso ${i + 1}:</strong> ${p}</li>`).join("");
+      cajaProcedimiento.innerHTML = `<strong>📖 Procedimiento paso a paso:</strong><ul>${pasos}</ul>`;
+      cajaProcedimiento.classList.toggle("oculto");
+    };
+
+    btnSiguiente.onclick = () => {
+      indiceActual++;
+      if (indiceActual < 10) {
+        mostrarEjercicio();
+      } else {
+        mostrarResumenFinal();
+      }
+    };
+
+    function mostrarResumenFinal() {
+      document.getElementById("progresoRelleno").style.width = "100%";
+      tarjetaEjercicio.classList.add("oculto");
+      tarjetaResumen.classList.remove("oculto");
+
+      const msgEspecial = document.getElementById("mensajeEspecial");
+      const iconoResumen = document.getElementById("iconoResumen");
+      const tituloResumen = document.getElementById("tituloResumen");
+      document.getElementById("textoPuntaje").textContent = `Obtuviste ${aciertos} de 10 aciertos en ${aulaActual}.`;
+
+      msgEspecial.classList.add("oculto");
+
+      if (aciertos === 10) {
+        if (esEscuela) {
+          iconoResumen.textContent = "🎈😊🎉";
+          tituloResumen.textContent = "¡FELICITACIONES! ¡10 DE 10!";
+          msgEspecial.textContent = "¡Puntaje perfecto! ¡Eres una estrella de las matemáticas! 😊🎈";
+          msgEspecial.className = "mensaje-especial escuela-perfecto";
+          msgEspecial.classList.remove("oculto");
+          lanzarGlobosYCaritas();
+        } else {
+          iconoResumen.textContent = "🚀🏆";
+          tituloResumen.textContent = "¡PUNTAJE PERFECTO (10/10)!";
+          msgEspecial.textContent = "¡BIEN! Éxitos, sigue adelante 🚀";
+          msgEspecial.className = "mensaje-especial colegio-perfecto";
+          msgEspecial.classList.remove("oculto");
+        }
+      } else if (aciertos >= 7) {
+        iconoResumen.textContent = "👏";
+        tituloResumen.textContent = "¡Muy buen trabajo!";
+      } else {
+        iconoResumen.textContent = "💪";
+        tituloResumen.textContent = "¡Sigue practicando, tú puedes!";
       }
     }
 
-    function mostrarManual() {
-      document.querySelectorAll(".selector-bloque, #zona-ejercicios").forEach(el => el.classList.add("oculto"));
-      document.getElementById("zona-manual").classList.remove("oculto");
+    function lanzarGlobosYCaritas() {
+      const capa = document.getElementById("capaCelebracion");
+      capa.innerHTML = "";
+      const simbolos = ["🎈", "😊", "🎉", "🥳", "⭐", "🎈", "😄"];
+      for (let i = 0; i < 36; i++) {
+        const el = document.createElement("span");
+        el.className = "elemento-flotante";
+        el.textContent = simbolos[i % simbolos.length];
+        el.style.left = Math.random() * 96 + "%";
+        el.style.animationDuration = (2.8 + Math.random() * 2.5) + "s";
+        el.style.animationDelay = (Math.random() * 1.4) + "s";
+        el.style.fontSize = (1.8 + Math.random() * 1.4) + "rem";
+        capa.appendChild(el);
+      }
     }
 
-    function volverInicio() {
-      document.querySelectorAll("#zona-ejercicios, #zona-manual").forEach(el => el.classList.add("oculto"));
-      document.querySelectorAll(".selector-bloque").forEach(el => el.classList.remove("oculto"));
+    function limpiarCelebracion() {
+      document.getElementById("capaCelebracion").innerHTML = "";
     }
+
+    document.getElementById("btnNuevoIntento").onclick = () => iniciarAula(aulaActual, esEscuela);
+    document.getElementById("btnVolver").onclick = () => {
+      limpiarCelebracion();
+      panelPractica.classList.add("oculto");
+      panelSeleccion.classList.remove("oculto");
+    };
+    document.getElementById("btnVolverInicio").onclick = () => {
+      limpiarCelebracion();
+      panelPractica.classList.add("oculto");
+      panelSeleccion.classList.remove("oculto");
+    };
+
+    renderizarAulas();
   </script>
 </body>
 </html>
