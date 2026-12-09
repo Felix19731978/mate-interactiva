@@ -1,0 +1,18 @@
+{
+  "name": "Matemática Interactiva — Félix Coque",
+  "short_name": "MateInteractiva",
+  "description": "Plataforma interactiva de matemática para EGB y BGU Ecuador. Desarrollado por Félix Coque.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#e0f2fe",
+  "theme_color": "#072f5f",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%23072f5f'/%3E%3Crect x='24' y='24' width='464' height='464' rx='92' fill='none' stroke='%23fb923c' stroke-width='16'/%3E%3Ctext x='256' y='245' font-size='150' text-anchor='middle' fill='%23fde047' font-family='sans-serif' font-weight='bold'%3Eπ ∑%3C/text%3E%3Ctext x='256' y='395' font-size='120' text-anchor='middle' fill='%2338bdf8' font-family='sans-serif' font-weight='bold'%3E△ □%3C/text%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
