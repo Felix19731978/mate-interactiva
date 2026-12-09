@@ -256,6 +256,10 @@
       });
     }
 
+    // Precarga de la firma manuscrita de Félix Coque (firma.png)
+    const imagenFirma = new Image();
+    imagenFirma.src = "firma.png";
+
     // =========================================================
     // GESTIÓN DEL NOMBRE E HISTORIAL LOCAL (localStorage)
     // =========================================================
@@ -748,7 +752,6 @@
       btnSiguiente.classList.add("oculto");
       ocultarTarjetasLaterales();
 
-      // En modo Evaluación/Tarea se ocultan las pistas
       if (modoEvaluacion && !esRondaRepaso) {
         btnPista.classList.add("oculto");
       } else {
@@ -972,7 +975,6 @@
       }
     };
 
-    // Generador de Código de Verificación único para Tarea/Evaluación
     function generarCodigoVerificacion(alumno, aula, nota, total, tiempoSeg) {
       const base = `${alumno}-${aula}-${nota}/${total}-${tiempoSeg}-${Date.now().toString().slice(-4)}`;
       let hash = 0;
@@ -1000,7 +1002,6 @@
       const btnRepasar = document.getElementById("btnRepasarErrores");
       const cajaCodigo = document.getElementById("cajaCodigoTarea");
 
-      // Guardar récord si es una ronda completa de 10 preguntas
       if (!esRondaRepaso && total === 10) {
         const previo = progresoLocal.mejores[claveAulaActual] || 0;
         if (aciertos > previo) {
@@ -1019,18 +1020,15 @@
       cajaCodigo.classList.add("oculto");
       document.getElementById("msgCopiado").classList.add("oculto");
 
-      // Botón de repaso inteligente si tuvo errores
       if (preguntasFalladas.length > 0) {
         document.getElementById("numFalladas").textContent = preguntasFalladas.length;
         btnRepasar.classList.remove("oculto");
       }
 
-      // Habilitar Diploma si obtuvo >= 70% de aciertos
       if (aciertos / total >= 0.7) {
         btnDiploma.classList.remove("oculto");
       }
 
-      // Mostrar reporte y código si estaba en Modo Evaluación / Tarea
       if (modoEvaluacion && !esRondaRepaso) {
         const tiempoFmt = formatearTiempo(segundosTranscurridos);
         const codigo = generarCodigoVerificacion(alumno, etiquetaAulaActual, aciertos, total, segundosTranscurridos);
@@ -1088,7 +1086,7 @@
     }
 
     // =========================================================
-    // GENERACIÓN Y DESCARGA DEL DIPLOMA DE HONOR EN PNG
+    // GENERACIÓN Y DESCARGA DEL DIPLOMA CON LA FIRMA DE FÉLIX COQUE
     // =========================================================
     document.getElementById("btnDescargarDiploma").onclick = () => {
       const canvas = document.getElementById("canvasDiploma");
@@ -1118,65 +1116,82 @@
       ctx.fillStyle = "#072f5f";
       ctx.font = "bold 26px Segoe UI, sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText("PLATAFORMA EDUCATIVA · MATEMÁTICA INTERACTIVA", 600, 125);
+      ctx.fillText("PLATAFORMA EDUCATIVA · MATEMÁTICA INTERACTIVA", 600, 115);
 
       ctx.fillStyle = "#d97706";
-      ctx.font = "bold 56px Georgia, serif";
-      ctx.fillText("DIPLOMA DE HONOR", 600, 205);
+      ctx.font = "bold 54px Georgia, serif";
+      ctx.fillText("DIPLOMA DE HONOR", 600, 190);
 
       ctx.fillStyle = "#334155";
-      ctx.font = "26px Segoe UI, sans-serif";
-      ctx.fillText("Se otorga el presente reconocimiento académico a:", 600, 275);
+      ctx.font = "25px Segoe UI, sans-serif";
+      ctx.fillText("Se otorga el presente reconocimiento académico a:", 600, 255);
 
       // Nombre del estudiante destacado
       ctx.fillStyle = "#1d4ed8";
-      ctx.font = "bold 52px Georgia, serif";
-      ctx.fillText(alumno, 600, 360);
+      ctx.font = "bold 50px Georgia, serif";
+      ctx.fillText(alumno, 600, 335);
 
       // Línea decorativa bajo el nombre
       ctx.strokeStyle = "#eab308";
       ctx.lineWidth = 3;
       ctx.beginPath();
-      ctx.moveTo(260, 382);
-      ctx.lineTo(940, 382);
+      ctx.moveTo(260, 355);
+      ctx.lineTo(940, 355);
       ctx.stroke();
 
       // Detalle del logro
       ctx.fillStyle = "#1e293b";
-      ctx.font = "25px Segoe UI, sans-serif";
+      ctx.font = "24px Segoe UI, sans-serif";
       ctx.fillText(
-        `Por haber completado con éxito la práctica de Matemática correspondiente a:`,
+        "Por haber completado con éxito la práctica de Matemática correspondiente a:",
         600,
-        445
+        412
       );
 
       ctx.fillStyle = "#0369a1";
-      ctx.font = "bold 32px Segoe UI, sans-serif";
-      ctx.fillText(`${etiquetaAulaActual} — ${subnivelActual}`, 600, 498);
+      ctx.font = "bold 31px Segoe UI, sans-serif";
+      ctx.fillText(`${etiquetaAulaActual} — ${subnivelActual}`, 600, 462);
 
       ctx.fillStyle = "#15803d";
-      ctx.font = "bold 30px Segoe UI, sans-serif";
-      ctx.fillText(`Calificación obtenida: ${aciertos} de ${total} aciertos`, 600, 555);
+      ctx.font = "bold 29px Segoe UI, sans-serif";
+      ctx.fillText(`Calificación obtenida: ${aciertos} de ${total} aciertos`, 600, 514);
 
-      // Sello y Firma de Félix Coque
+      // Fecha de emisión
       ctx.fillStyle = "#475569";
-      ctx.font = "21px Segoe UI, sans-serif";
-      ctx.fillText(`Emitido el ${fecha} · Ecuador`, 600, 625);
+      ctx.font = "20px Segoe UI, sans-serif";
+      ctx.fillText(`Emitido el ${fecha} · Ecuador`, 600, 565);
 
+      // Dibujar la firma real de Félix Coque (firma.png) centrada sobre la línea
+      if (imagenFirma.complete && imagenFirma.naturalWidth > 0) {
+        const anchoMax = 290;
+        const altoMax = 140;
+        const escala = Math.min(anchoMax / imagenFirma.naturalWidth, altoMax / imagenFirma.naturalHeight);
+        const w = imagenFirma.naturalWidth * escala;
+        const h = imagenFirma.naturalHeight * escala;
+        const xFirma = 600 - w / 2;
+        const yFirma = 726 - h;
+
+        ctx.save();
+        ctx.globalCompositeOperation = "multiply";
+        ctx.drawImage(imagenFirma, xFirma, yFirma, w, h);
+        ctx.restore();
+      }
+
+      // Línea y cargo debajo de la firma
       ctx.strokeStyle = "#0f172a";
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.moveTo(430, 715);
-      ctx.lineTo(770, 715);
+      ctx.moveTo(430, 725);
+      ctx.lineTo(770, 725);
       ctx.stroke();
 
       ctx.fillStyle = "#0f172a";
       ctx.font = "bold 24px Segoe UI, sans-serif";
-      ctx.fillText("FÉLIX COQUE", 600, 748);
+      ctx.fillText("FÉLIX COQUE", 600, 756);
 
       ctx.fillStyle = "#64748b";
       ctx.font = "18px Segoe UI, sans-serif";
-      ctx.fillText("Autor y Desarrollador · Matemática Interactiva 2026", 600, 775);
+      ctx.fillText("Autor y Desarrollador · Matemática Interactiva 2026", 600, 782);
 
       // Descarga automática
       const enlace = document.createElement("a");
