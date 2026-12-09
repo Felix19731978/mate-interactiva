@@ -1,4 +1,4 @@
-const CACHE_NAME = "mate-interactiva-v2";
+const CACHE_NAME = "mate-interactiva-v3";
 const ASSETS = [
   "./",
   "./index.html",
