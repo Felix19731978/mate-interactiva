@@ -3,116 +3,262 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Matemática Interactiva — Primaria y Bachillerato</title>
+  <title>Matemática Interactiva — Félix Coque | EGB y BGU Ecuador</title>
   <link rel="stylesheet" href="estilos.css" />
 </head>
 <body>
   <div id="capaCelebracion" class="capa-celebracion"></div>
 
-  <header class="encabezado">
-    <div class="contenedor-header">
-      <h1>📐 Matemática Interactiva</h1>
-      <p>Practica paso a paso desde 1.º Grado hasta 3.º de Bachillerato</p>
+  <!-- Encabezado con fondo de figuras geométricas, fórmulas y tarjeta interactiva -->
+  <header class="encabezado-matematico">
+    <div class="patron-matematico" aria-hidden="true">
+      <span>△</span><span>a² + b² = c²</span><span>⬡</span><span>π ≈ 3.1416</span><span>□</span>
+      <span>x = (-b ± √Δ) / 2a</span><span>○</span><span>∑ xᵢ</span><span>📐</span><span>f(x) = mx + b</span>
+      <span>◇</span><span>sen²θ + cos²θ = 1</span><span>⏢</span><span>√(a·b)</span><span>△</span>
+      <span>logₐ(x·y)</span><span>⬡</span><span>A = π·r²</span><span>○</span><span>lim x→∞</span>
+      <span>3x + 5 = 20</span><span>□</span><span>V = ⁴⁄₃πr³</span><span>△</span><span>∞</span>
+    </div>
+
+    <div class="tarjeta-titulo-interactiva" id="tarjetaTitulo">
+      <div class="iconos-geo-titulo">📐 △ ⬡ ○ □</div>
+      <h1>Matemática Interactiva</h1>
+      <p>Practica paso a paso desde Preparatoria (1.º EGB) hasta 3.º de Bachillerato (BGU)</p>
+      <span class="chip-interactivo">✨ Por Félix Coque · Explora · Resuelve · Aprende</span>
     </div>
   </header>
 
-  <main class="contenedor-principal">
-    <!-- Panel de selección de nivel y aula -->
-    <section class="panel-seleccion" id="panelSeleccion">
-      <div class="grupo-nivel">
-        <h2>🎒 Educación General Básica (Escuela)</h2>
-        <div class="grid-aulas" id="gridEscuela"></div>
+  <main class="layout-general">
+    <!-- Panel Izquierdo: Mensaje motivador en AZUL FUERTE cuando acierta -->
+    <aside class="panel-lateral panel-izquierdo" id="panelIzquierdo">
+      <div class="tarjeta-feedback-lateral oculto" id="cardMotivacionAcierto">
+        <div class="icono-lateral">🌟👏</div>
+        <h3 class="titulo-azul">¡Excelente trabajo!</h3>
+        <p class="texto-azul-fuerte" id="textoMensajeAcierto"></p>
       </div>
+    </aside>
 
-      <div class="grupo-nivel">
-        <h2>🎓 Bachillerato (Colegio)</h2>
-        <div class="grid-aulas" id="gridColegio"></div>
+    <!-- Columna Central -->
+    <div class="contenedor-principal">
+      <!-- Panel de selección organizado según el Sistema Educativo de Ecuador -->
+      <section class="panel-seleccion" id="panelSeleccion">
+        <div class="grupo-nivel">
+          <div class="cabecera-subnivel">
+            <h2>🧸 Preparatoria</h2>
+            <span class="tag-edad">5 años · Jardín de infantes / Kinder</span>
+          </div>
+          <div class="grid-aulas" id="gridPreparatoria"></div>
+        </div>
+
+        <div class="grupo-nivel">
+          <div class="cabecera-subnivel">
+            <h2>🎒 Básica Elemental</h2>
+            <span class="tag-edad">6 a 8 años · Escuela primaria (tramo inicial)</span>
+          </div>
+          <div class="grid-aulas" id="gridElemental"></div>
+        </div>
+
+        <div class="grupo-nivel">
+          <div class="cabecera-subnivel">
+            <h2>📚 Básica Media</h2>
+            <span class="tag-edad">9 a 11 años · Escuela primaria (tramo final)</span>
+          </div>
+          <div class="grid-aulas" id="gridMedia"></div>
+        </div>
+
+        <div class="grupo-nivel">
+          <div class="cabecera-subnivel">
+            <h2>🧭 Básica Superior</h2>
+            <span class="tag-edad">12 a 14 años · Ciclo básico de colegio (1.º a 3.º curso)</span>
+          </div>
+          <div class="grid-aulas" id="gridSuperior"></div>
+        </div>
+
+        <div class="grupo-nivel">
+          <div class="cabecera-subnivel">
+            <h2>🎓 Bachillerato General Unificado (BGU)</h2>
+            <span class="tag-edad">15 a 17 años · Etapa final de colegio</span>
+          </div>
+          <div class="grid-aulas" id="gridBachillerato"></div>
+        </div>
+      </section>
+
+      <!-- Área de práctica (10 preguntas aleatorias por intento) -->
+      <section class="panel-practica oculto" id="panelPractica">
+        <div class="barra-superior">
+          <button class="btn-volver" id="btnVolver">← Cambiar de aula</button>
+          <div class="info-aula">
+            <span class="badge-nivel" id="badgeNivel">EGB</span>
+            <h2 id="tituloAula">1.º Grado</h2>
+          </div>
+          <div class="marcador">
+            <span>Pregunta <strong id="numPregunta">1</strong> / 10</span>
+            <span class="sep">|</span>
+            <span>Aciertos: <strong id="contadorAciertos">0</strong></span>
+          </div>
+        </div>
+
+        <div class="barra-progreso">
+          <div class="progreso-relleno" id="progresoRelleno"></div>
+        </div>
+
+        <article class="tarjeta-ejercicio" id="tarjetaEjercicio">
+          <span class="etiqueta-tema" id="temaEjercicio">Tema</span>
+          <p class="descripcion-ejercicio" id="descEjercicio">Descripción</p>
+          <h3 class="pregunta-texto" id="preguntaTexto">¿Cuánto es 2 + 2?</h3>
+
+          <!-- Entrada por teclado (4.º EGB en adelante) -->
+          <div class="zona-respuesta" id="zonaInputTexto">
+            <input
+              type="text"
+              id="inputRespuesta"
+              placeholder="Escribe tu respuesta aquí..."
+              autocomplete="off"
+            />
+            <button class="btn-principal" id="btnVerificar">Verificar</button>
+          </div>
+
+          <!-- Selector visual de opciones sin edición (1.º, 2.º y 3.º EGB) -->
+          <div class="zona-opciones oculto" id="zonaOpciones">
+            <p class="instruccion-opciones">👆 Toca la respuesta correcta:</p>
+            <div class="grid-opciones" id="gridOpciones"></div>
+            <button class="btn-principal btn-verificar-opcion" id="btnVerificarOpcion" disabled>
+              Verificar respuesta
+            </button>
+          </div>
+
+          <div class="retroalimentacion oculto" id="cajaFeedback"></div>
+
+          <div class="acciones-apoyo">
+            <button class="btn-secundario" id="btnPista">💡 Ver pista</button>
+            <button class="btn-secundario oculto" id="btnProcedimiento">📖 Ver procedimiento detallado</button>
+            <button class="btn-siguiente oculto" id="btnSiguiente">Siguiente pregunta →</button>
+          </div>
+
+          <div class="caja-apoyo oculto" id="cajaPista"></div>
+          <div class="caja-apoyo caja-proc oculto" id="cajaProcedimiento"></div>
+        </article>
+
+        <!-- Pantalla de resultados al completar las 10 preguntas -->
+        <div class="tarjeta-resumen oculto" id="tarjetaResumen">
+          <div id="iconoResumen" class="icono-resumen">🏆</div>
+          <h2 id="tituloResumen">¡Intento completado!</h2>
+          <p class="puntaje-final" id="textoPuntaje">Obtuviste 10 de 10 aciertos</p>
+          <div id="mensajeEspecial" class="mensaje-especial oculto"></div>
+          <div class="botones-resumen">
+            <button class="btn-principal" id="btnNuevoIntento">🔄 Nuevo intento (10 preguntas nuevas)</button>
+            <button class="btn-secundario" id="btnVolverInicio">🏫 Elegir otra aula</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Panel Derecho: Mensaje de mentalidad de crecimiento en ROJO cuando se equivoca -->
+    <aside class="panel-lateral panel-derecho" id="panelDerecho">
+      <div class="tarjeta-feedback-lateral tarjeta-error-lateral oculto" id="cardMotivacionError">
+        <div class="icono-lateral">💪🧠</div>
+        <h3 class="titulo-rojo">¡Sigue intentando!</h3>
+        <p class="texto-rojo-fuerte" id="textoMensajeError"></p>
       </div>
-    </section>
-
-    <!-- Área de práctica (10 preguntas aleatorias por intento) -->
-    <section class="panel-practica oculto" id="panelPractica">
-      <div class="barra-superior">
-        <button class="btn-volver" id="btnVolver">← Cambiar de aula</button>
-        <div class="info-aula">
-          <span class="badge-nivel" id="badgeNivel">Escuela</span>
-          <h2 id="tituloAula">1.º Grado</h2>
-        </div>
-        <div class="marcador">
-          <span>Pregunta <strong id="numPregunta">1</strong> / 10</span>
-          <span class="sep">|</span>
-          <span>Aciertos: <strong id="contadorAciertos">0</strong></span>
-        </div>
-      </div>
-
-      <div class="barra-progreso">
-        <div class="progreso-relleno" id="progresoRelleno"></div>
-      </div>
-
-      <article class="tarjeta-ejercicio" id="tarjetaEjercicio">
-        <span class="etiqueta-tema" id="temaEjercicio">Tema</span>
-        <p class="descripcion-ejercicio" id="descEjercicio">Descripción</p>
-        <h3 class="pregunta-texto" id="preguntaTexto">¿Cuánto es 2 + 2?</h3>
-
-        <!-- Entrada por teclado (4.º Grado en adelante) -->
-        <div class="zona-respuesta" id="zonaInputTexto">
-          <input
-            type="text"
-            id="inputRespuesta"
-            placeholder="Escribe tu respuesta aquí..."
-            autocomplete="off"
-          />
-          <button class="btn-principal" id="btnVerificar">Verificar</button>
-        </div>
-
-        <!-- Selector visual de opciones sin edición (1.º, 2.º y 3.º Grado) -->
-        <div class="zona-opciones oculto" id="zonaOpciones">
-          <p class="instruccion-opciones">👆 Toca la respuesta correcta:</p>
-          <div class="grid-opciones" id="gridOpciones"></div>
-          <button class="btn-principal btn-verificar-opcion" id="btnVerificarOpcion" disabled>
-            Verificar respuesta
-          </button>
-        </div>
-
-        <div class="retroalimentacion oculto" id="cajaFeedback"></div>
-
-        <div class="acciones-apoyo">
-          <button class="btn-secundario" id="btnPista">💡 Ver pista</button>
-          <button class="btn-secundario oculto" id="btnProcedimiento">📖 Ver procedimiento</button>
-          <button class="btn-siguiente oculto" id="btnSiguiente">Siguiente pregunta →</button>
-        </div>
-
-        <div class="caja-apoyo oculto" id="cajaPista"></div>
-        <div class="caja-apoyo caja-proc oculto" id="cajaProcedimiento"></div>
-      </article>
-
-      <!-- Pantalla de resultados al completar las 10 preguntas -->
-      <div class="tarjeta-resumen oculto" id="tarjetaResumen">
-        <div id="iconoResumen" class="icono-resumen">🏆</div>
-        <h2 id="tituloResumen">¡Intento completado!</h2>
-        <p class="puntaje-final" id="textoPuntaje">Obtuviste 10 de 10 aciertos</p>
-        <div id="mensajeEspecial" class="mensaje-especial oculto"></div>
-        <div class="botones-resumen">
-          <button class="btn-principal" id="btnNuevoIntento">🔄 Nuevo intento (10 preguntas nuevas)</button>
-          <button class="btn-secundario" id="btnVolverInicio">🏫 Elegir otra aula</button>
-        </div>
-      </div>
-    </section>
+    </aside>
   </main>
+
+  <!-- Pie de página visible y contrastado con la Marca Personal de Félix Coque -->
+  <footer class="pie-marca-personal">
+    <div class="contenido-footer">
+      <p class="nombre-marca">DESARROLLADO POR: <strong>FÉLIX COQUE 2026</strong></p>
+    </div>
+  </footer>
 
   <script src="ejercicios.js"></script>
   <script>
-    const aulasEscuela = [
-      "1.º Grado", "2.º Grado", "3.º Grado", "4.º Grado",
-      "5.º Grado", "6.º Grado", "7.º Grado", "8.º Grado",
-      "9.º Grado", "10.º Grado"
+    // Estructura curricular oficial del Ecuador enlazada a las claves de ejercicios.js
+    const estructuraEcuador = [
+      {
+        contenedorId: "gridPreparatoria",
+        subnivel: "Preparatoria",
+        esEscuela: true,
+        aulas: [
+          { clave: "1.º Grado", etiqueta: "1.º de EGB", sub: "Preparatoria · 50 ejercicios", icono: "🧸" }
+        ]
+      },
+      {
+        contenedorId: "gridElemental",
+        subnivel: "Básica Elemental",
+        esEscuela: true,
+        aulas: [
+          { clave: "2.º Grado", etiqueta: "2.º de EGB", sub: "Básica Elemental · 50 ejercicios", icono: "✏️" },
+          { clave: "3.º Grado", etiqueta: "3.º de EGB", sub: "Básica Elemental · 50 ejercicios", icono: "📘" },
+          { clave: "4.º Grado", etiqueta: "4.º de EGB", sub: "Básica Elemental · 50 ejercicios", icono: "📗" }
+        ]
+      },
+      {
+        contenedorId: "gridMedia",
+        subnivel: "Básica Media",
+        esEscuela: true,
+        aulas: [
+          { clave: "5.º Grado", etiqueta: "5.º de EGB", sub: "Básica Media · 50 ejercicios", icono: "📐" },
+          { clave: "6.º Grado", etiqueta: "6.º de EGB", sub: "Básica Media · 50 ejercicios", icono: "🧮" },
+          { clave: "7.º Grado", etiqueta: "7.º de EGB", sub: "Básica Media · 50 ejercicios", icono: "📊" }
+        ]
+      },
+      {
+        contenedorId: "gridSuperior",
+        subnivel: "Básica Superior",
+        esEscuela: false,
+        aulas: [
+          { clave: "8.º Grado", etiqueta: "8.º de EGB", sub: "Básica Superior · 50 ejercicios", icono: "🧭" },
+          { clave: "9.º Grado", etiqueta: "9.º de EGB", sub: "Básica Superior · 50 ejercicios", icono: "📈" },
+          { clave: "10.º Grado", etiqueta: "10.º de EGB", sub: "Básica Superior · 50 ejercicios", icono: "🔬" }
+        ]
+      },
+      {
+        contenedorId: "gridBachillerato",
+        subnivel: "Bachillerato (BGU)",
+        esEscuela: false,
+        aulas: [
+          { clave: "1.º Bachillerato", etiqueta: "1.º de Bachillerato", sub: "BGU · 50 ejercicios", icono: "🎓" },
+          { clave: "2.º Bachillerato", etiqueta: "2.º de Bachillerato", sub: "BGU · 50 ejercicios", icono: "🏛️" },
+          { clave: "3.º Bachillerato", etiqueta: "3.º de Bachillerato", sub: "BGU · 50 ejercicios", icono: "🚀" }
+        ]
+      }
     ];
-    const aulasColegio = [
-      "1.º Bachillerato", "2.º Bachillerato", "3.º Bachillerato"
-    ];
-    const gradosOpcionMultiple = ["1.º Grado", "2.º Grado", "3.º Grado"];
 
-    let aulaActual = "";
+    // Frases de refuerzo positivo (Aciertos -> Cuadro Izquierdo en Azul Fuerte)
+    const frasesAciertoPequenos = [
+      "¡Excelente! Se nota que prestaste mucha atención.",
+      "¡Lo lograste! Tu cerebro está trabajando súper bien hoy.",
+      "¡Muy bien! Qué gran respuesta nos acabas de dar.",
+      "¡Genial! Me encanta cómo lo pensaste."
+    ];
+
+    const frasesAciertoGrandes = [
+      "¡Exacto! Muy buen análisis, diste en el clavo.",
+      "¡Correcto! Se nota el esfuerzo y la dedicación que le pusiste.",
+      "¡Brillante! Explícanos cómo llegaste a esa respuesta para ayudar a tus compañeros.",
+      "¡Súper bien! Vas por muy buen camino."
+    ];
+
+    // Frases de mentalidad de crecimiento (Errores -> Cuadro Derecho en Rojo)
+    const frasesErrorPequenos = [
+      "¡Casi, casi! Estás muy cerca, inténtalo una vez más.",
+      "Qué valiente por participar. Esa no era, pero vamos a descubrir juntos cuál es.",
+      "Equivocarse es parte de aprender. ¡Sigamos intentando, tú puedes!",
+      "¡Buen intento! Respira, míralo de nuevo y dime qué más ves."
+    ];
+
+    const frasesErrorGrandes = [
+      "No es exactamente eso, pero me gusta hacia dónde va tu idea. Dale otra vuelta.",
+      "Un error no significa que no puedas, sino que estás aprendiendo algo nuevo. ¡Sigue intentando!",
+      "Estás muy cerca, solo falta ajustar un pequeño detalle. ¿Lo revisamos juntos?",
+      "Gracias por animarte a responder. Aunque esta vez no acertamos, el esfuerzo cuenta muchísimo; probemos de nuevo."
+    ];
+
+    const gradosOpcionMultiple = ["1.º Grado", "2.º Grado", "3.º Grado"];
+    const gradosPequenos = ["1.º Grado", "2.º Grado", "3.º Grado", "4.º Grado"];
+
+    let claveAulaActual = "";
+    let etiquetaAulaActual = "";
+    let subnivelActual = "";
     let esEscuela = true;
     let rondaActual = [];
     let indiceActual = 0;
@@ -122,8 +268,6 @@
 
     const panelSeleccion = document.getElementById("panelSeleccion");
     const panelPractica = document.getElementById("panelPractica");
-    const gridEscuela = document.getElementById("gridEscuela");
-    const gridColegio = document.getElementById("gridColegio");
     const tarjetaEjercicio = document.getElementById("tarjetaEjercicio");
     const tarjetaResumen = document.getElementById("tarjetaResumen");
 
@@ -142,22 +286,31 @@
     const btnProcedimiento = document.getElementById("btnProcedimiento");
     const btnSiguiente = document.getElementById("btnSiguiente");
 
-    function renderizarAulas() {
-      aulasEscuela.forEach(grado => {
-        const btn = document.createElement("button");
-        btn.className = "btn-aula escuela";
-        btn.innerHTML = `<span class="icono-aula">📘</span><strong>${grado}</strong><small>50 ejercicios</small>`;
-        btn.onclick = () => iniciarAula(grado, true);
-        gridEscuela.appendChild(btn);
-      });
+    const cardMotivacionAcierto = document.getElementById("cardMotivacionAcierto");
+    const textoMensajeAcierto = document.getElementById("textoMensajeAcierto");
+    const cardMotivacionError = document.getElementById("cardMotivacionError");
+    const textoMensajeError = document.getElementById("textoMensajeError");
 
-      aulasColegio.forEach(curso => {
-        const btn = document.createElement("button");
-        btn.className = "btn-aula colegio";
-        btn.innerHTML = `<span class="icono-aula">🎓</span><strong>${curso}</strong><small>50 ejercicios</small>`;
-        btn.onclick = () => iniciarAula(curso, false);
-        gridColegio.appendChild(btn);
+    function renderizarAulas() {
+      estructuraEcuador.forEach(grupo => {
+        const contenedor = document.getElementById(grupo.contenedorId);
+        grupo.aulas.forEach(aula => {
+          const btn = document.createElement("button");
+          btn.className = "btn-aula " + (grupo.esEscuela ? "escuela" : "colegio");
+          btn.innerHTML = `
+            <span class="icono-aula">${aula.icono}</span>
+            <strong>${aula.etiqueta}</strong>
+            <small>${aula.sub}</small>
+          `;
+          btn.onclick = () => iniciarAula(aula.clave, aula.etiqueta, grupo.subnivel, grupo.esEscuela);
+          contenedor.appendChild(btn);
+        });
       });
+    }
+
+    function ocultarTarjetasLaterales() {
+      cardMotivacionAcierto.classList.add("oculto");
+      cardMotivacionError.classList.add("oculto");
     }
 
     function seleccionarAleatorios(lista, cantidad) {
@@ -176,15 +329,9 @@
 
       if (!isNaN(num)) {
         const candidatos = [
-          num + 1,
-          num - 1,
-          num + 2,
-          num - 2,
-          num + 3,
-          num + 5,
-          num + 10,
-          Math.max(0, num - 3),
-          Math.max(0, num - 4)
+          num + 1, num - 1, num + 2, num - 2,
+          num + 3, num + 5, num + 10,
+          Math.max(0, num - 3), Math.max(0, num - 4)
         ].filter(n => n >= 0 && String(n) !== correctaStr);
 
         for (let i = candidatos.length - 1; i > 0; i--) {
@@ -213,22 +360,27 @@
       return arr;
     }
 
-    function iniciarAula(nombreAula, nivelEscuela) {
-      aulaActual = nombreAula;
+    function iniciarAula(claveAula, etiquetaAula, subnivel, nivelEscuela) {
+      claveAulaActual = claveAula;
+      etiquetaAulaActual = etiquetaAula;
+      subnivelActual = subnivel;
       esEscuela = nivelEscuela;
-      const banco = baseDatosEjercicios[nombreAula] || [];
+
+      const banco = baseDatosEjercicios[claveAula] || [];
       rondaActual = seleccionarAleatorios(banco, 10);
       indiceActual = 0;
       aciertos = 0;
 
-      document.getElementById("badgeNivel").textContent = esEscuela ? "Escuela" : "Colegio";
-      document.getElementById("badgeNivel").className = "badge-nivel " + (esEscuela ? "escuela" : "colegio");
-      document.getElementById("tituloAula").textContent = nombreAula;
+      const badge = document.getElementById("badgeNivel");
+      badge.textContent = subnivel;
+      badge.className = "badge-nivel " + (esEscuela ? "escuela" : "colegio");
+      document.getElementById("tituloAula").textContent = etiquetaAula;
 
       panelSeleccion.classList.add("oculto");
       panelPractica.classList.remove("oculto");
       tarjetaResumen.classList.add("oculto");
       tarjetaEjercicio.classList.remove("oculto");
+      ocultarTarjetasLaterales();
       limpiarCelebracion();
 
       mostrarEjercicio();
@@ -252,8 +404,9 @@
       cajaProcedimiento.classList.add("oculto");
       btnProcedimiento.classList.add("oculto");
       btnSiguiente.classList.add("oculto");
+      ocultarTarjetasLaterales();
 
-      if (gradosOpcionMultiple.includes(aulaActual)) {
+      if (gradosOpcionMultiple.includes(claveAulaActual)) {
         zonaInputTexto.classList.add("oculto");
         zonaOpciones.classList.remove("oculto");
         gridOpciones.innerHTML = "";
@@ -288,10 +441,27 @@
       return String(txt).trim().toLowerCase().replace(/\s+/g, "").replace(",", ".");
     }
 
+    function mostrarMensajeLateral(esAcierto) {
+      const esPequeno = gradosPequenos.includes(claveAulaActual);
+      ocultarTarjetasLaterales();
+
+      if (esAcierto) {
+        const lista = esPequeno ? frasesAciertoPequenos : frasesAciertoGrandes;
+        const frase = lista[Math.floor(Math.random() * lista.length)];
+        textoMensajeAcierto.textContent = `"${frase}"`;
+        cardMotivacionAcierto.classList.remove("oculto");
+      } else {
+        const lista = esPequeno ? frasesErrorPequenos : frasesErrorGrandes;
+        const frase = lista[Math.floor(Math.random() * lista.length)];
+        textoMensajeError.textContent = `"${frase}"`;
+        cardMotivacionError.classList.remove("oculto");
+      }
+    }
+
     function verificarRespuesta() {
       if (respondida) return;
       const ej = rondaActual[indiceActual];
-      const esOpcionMultiple = gradosOpcionMultiple.includes(aulaActual);
+      const esOpcionMultiple = gradosOpcionMultiple.includes(claveAulaActual);
 
       let valorUsuario = "";
       if (esOpcionMultiple) {
@@ -333,13 +503,35 @@
         cajaFeedback.innerHTML = `✅ <strong>¡Excelente!</strong> La respuesta es <strong>${ej.respuesta}</strong>.`;
       } else {
         cajaFeedback.className = "retroalimentacion incorrecta";
-        cajaFeedback.innerHTML = `❌ <strong>Incorrecto.</strong> La respuesta correcta es <strong>${ej.respuesta}</strong>.`;
+        cajaFeedback.innerHTML = `❌ <strong>Incorrecto.</strong> La respuesta correcta es <strong>${ej.respuesta}</strong>. Revisa el procedimiento detallado para comprender cómo se resuelve.`;
       }
 
+      mostrarMensajeLateral(esCorrecta);
       btnProcedimiento.classList.remove("oculto");
 
       btnSiguiente.textContent = indiceActual === 9 ? "Ver resultado final 🏆" : "Siguiente pregunta →";
       btnSiguiente.classList.remove("oculto");
+    }
+
+    function construirProcedimientoDetallado(ej) {
+      const pasosOriginales = Array.isArray(ej.procedimiento) ? ej.procedimiento : [String(ej.procedimiento)];
+      let htmlPasos = "";
+
+      htmlPasos += `<li><strong>1. Comprensión del problema (${ej.titulo}):</strong> Leemos con atención el enunciado: <em>"${ej.pregunta}"</em>.</li>`;
+      htmlPasos += `<li><strong>2. Estrategia o regla matemática a aplicar:</strong> ${ej.pista}</li>`;
+
+      if (pasosOriginales.length === 1) {
+        htmlPasos += `<li><strong>3. Desarrollo del cálculo:</strong> Aplicamos la operación planteada paso por paso: <strong>${pasosOriginales[0]}</strong></li>`;
+      } else {
+        pasosOriginales.forEach((paso, idx) => {
+          htmlPasos += `<li><strong>${idx + 3}. Desarrollo (parte ${idx + 1}):</strong> ${paso}</li>`;
+        });
+      }
+
+      const numFinal = pasosOriginales.length === 1 ? 4 : pasosOriginales.length + 3;
+      htmlPasos += `<li><strong>${numFinal}. Verificación y resultado final:</strong> Al completar todas las operaciones anteriores, confirmamos que la respuesta correcta es <strong>${ej.respuesta}</strong>.</li>`;
+
+      return htmlPasos;
     }
 
     btnVerificar.onclick = verificarRespuesta;
@@ -351,15 +543,18 @@
 
     btnPista.onclick = () => {
       const ej = rondaActual[indiceActual];
-      cajaPista.innerHTML = `<strong>💡 Pista:</strong> ${ej.pista}`;
+      cajaPista.innerHTML = `<strong>💡 Pista guía:</strong> ${ej.pista}`;
       cajaPista.classList.toggle("oculto");
     };
 
     btnProcedimiento.onclick = () => {
       if (!respondida) return;
       const ej = rondaActual[indiceActual];
-      const pasos = ej.procedimiento.map((p, i) => `<li><strong>Paso ${i + 1}:</strong> ${p}</li>`).join("");
-      cajaProcedimiento.innerHTML = `<strong>📖 Procedimiento paso a paso:</strong><ul>${pasos}</ul>`;
+      const contenidoDetallado = construirProcedimientoDetallado(ej);
+      cajaProcedimiento.innerHTML = `
+        <strong>📖 Explicación detallada paso a paso:</strong>
+        <ul>${contenidoDetallado}</ul>
+      `;
       cajaProcedimiento.classList.toggle("oculto");
     };
 
@@ -376,11 +571,12 @@
       document.getElementById("progresoRelleno").style.width = "100%";
       tarjetaEjercicio.classList.add("oculto");
       tarjetaResumen.classList.remove("oculto");
+      ocultarTarjetasLaterales();
 
       const msgEspecial = document.getElementById("mensajeEspecial");
       const iconoResumen = document.getElementById("iconoResumen");
       const tituloResumen = document.getElementById("tituloResumen");
-      document.getElementById("textoPuntaje").textContent = `Obtuviste ${aciertos} de 10 aciertos en ${aulaActual}.`;
+      document.getElementById("textoPuntaje").textContent = `Obtuviste ${aciertos} de 10 aciertos en ${etiquetaAulaActual} (${subnivelActual}).`;
 
       msgEspecial.classList.add("oculto");
 
@@ -428,14 +624,19 @@
       document.getElementById("capaCelebracion").innerHTML = "";
     }
 
-    document.getElementById("btnNuevoIntento").onclick = () => iniciarAula(aulaActual, esEscuela);
+    document.getElementById("btnNuevoIntento").onclick = () =>
+      iniciarAula(claveAulaActual, etiquetaAulaActual, subnivelActual, esEscuela);
+
     document.getElementById("btnVolver").onclick = () => {
       limpiarCelebracion();
+      ocultarTarjetasLaterales();
       panelPractica.classList.add("oculto");
       panelSeleccion.classList.remove("oculto");
     };
+
     document.getElementById("btnVolverInicio").onclick = () => {
       limpiarCelebracion();
+      ocultarTarjetasLaterales();
       panelPractica.classList.add("oculto");
       panelSeleccion.classList.remove("oculto");
     };
