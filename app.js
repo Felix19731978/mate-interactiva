@@ -181,9 +181,10 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Modal Código QR para compartir la app
+  // Modal Código QR para compartir la app y envío por WhatsApp
   const modalQR = document.getElementById("modalQR");
   const imgCodigoQR = document.getElementById("imgCodigoQR");
+  const btnCompartirWhatsApp = document.getElementById("btnCompartirWhatsApp");
 
   function abrirModalQR() {
     if (modalQR && imgCodigoQR) {
@@ -198,6 +199,17 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("btnCerrarQR").addEventListener("click", () => {
     modalQR.classList.add("oculto");
   });
+
+  if (btnCompartirWhatsApp) {
+    btnCompartirWhatsApp.addEventListener("click", () => {
+      const mensaje = encodeURIComponent(
+        `📐 *Matemática Interactiva — Félix Coque*\n` +
+        `Practica 600 ejercicios interactivos desde 1.º EGB hasta 3.º BGU.\n` +
+        `👉 Ingresa aquí: ${URL_PLATAFORMA}`
+      );
+      window.open(`https://wa.me/?text=${mensaje}`, "_blank");
+    });
+  }
 
   // Renderizar tarjetas de aulas
   function renderizarAulas() {
@@ -713,7 +725,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const qrImg = new Image();
     qrImg.crossOrigin = "anonymous";
     qrImg.onload = () => {
-      // Marco blanco para el QR
       ctx.fillStyle = "#ffffff";
       ctx.fillRect(885, 535, 136, 158);
       ctx.strokeStyle = "#cbd5e1";
@@ -729,7 +740,6 @@ document.addEventListener("DOMContentLoaded", () => {
       exportarImagenDiploma(canvas, nombreCert);
     };
     qrImg.onerror = () => {
-      // Si no hay conexión para generar el QR externo, descarga el diploma igualmente
       exportarImagenDiploma(canvas, nombreCert);
     };
     qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=${encodeURIComponent(URL_PLATAFORMA)}`;

@@ -165,13 +165,20 @@
       <div class="icono-modal">📲</div>
       <h2>Comparte Matemática Interactiva</h2>
       <p>Escanea este código QR con la cámara de cualquier celular para abrir la plataforma al instante.</p>
-      <div style="background:#ffffff; padding:12px; border-radius:14px; display:inline-block; margin:10px 0 14px; border:2px solid #cbd5e1;">
-        <img id="imgCodigoQR" src="" alt="Código QR de la plataforma" width="210" height="210" style="display:block;">
+      <div style="background:#ffffff; padding:12px; border-radius:14px; display:inline-block; margin:10px 0 12px; border:2px solid #cbd5e1;">
+        <img id="imgCodigoQR" src="" alt="Código QR de la plataforma" width="200" height="200" style="display:block;">
       </div>
       <p style="font-size:0.82rem; color:#475569; margin-bottom:14px; word-break:break-all;">
         https://felix19731978.github.io/mate-interactiva/
       </p>
-      <button id="btnCerrarQR" class="btn-principal btn-modal" type="button">Cerrar ✓</button>
+
+      <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:10px;">
+        <button id="btnCompartirWhatsApp" type="button" style="background:#16a34a; color:#ffffff; border:none; padding:12px 16px; border-radius:12px; font-weight:700; font-size:0.98rem; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px;">
+          <span>💬 ¿Deseas compartir por WhatsApp?</span>
+          <span>➔</span>
+        </button>
+        <button id="btnCerrarQR" class="btn-principal btn-modal" type="button">Cerrar ✓</button>
+      </div>
     </div>
   </div>
 
