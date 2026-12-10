@@ -4,6 +4,8 @@ document.addEventListener("DOMContentLoaded", () => {
     navigator.serviceWorker.register("./sw.js").catch(() => {});
   }
 
+  const URL_PLATAFORMA = "https://felix19731978.github.io/mate-interactiva/";
+
   // Configuración de grados
   const gradosEscuela = [
     { nombre: "1.º Grado", icono: "🍎", desc: "Conteo, sumas y restas básicas" },
@@ -57,7 +59,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const vistaPractica = document.getElementById("vistaPractica");
   const vistaResumen = document.getElementById("vistaResumen");
 
-  // Sonido sintetizado con Web Audio API (sin archivos externos)
+  // Sonido sintetizado con Web Audio API
   function reproducirTono(tipo) {
     if (!sonidoActivo) return;
     try {
@@ -179,6 +181,24 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  // Modal Código QR para compartir la app
+  const modalQR = document.getElementById("modalQR");
+  const imgCodigoQR = document.getElementById("imgCodigoQR");
+
+  function abrirModalQR() {
+    if (modalQR && imgCodigoQR) {
+      const urlCodificada = encodeURIComponent(URL_PLATAFORMA);
+      imgCodigoQR.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${urlCodificada}`;
+      modalQR.classList.remove("oculto");
+    }
+  }
+
+  document.getElementById("btnAbrirQR").addEventListener("click", abrirModalQR);
+  document.getElementById("btnQRResumen").addEventListener("click", abrirModalQR);
+  document.getElementById("btnCerrarQR").addEventListener("click", () => {
+    modalQR.classList.add("oculto");
+  });
+
   // Renderizar tarjetas de aulas
   function renderizarAulas() {
     const gridEscuela = document.getElementById("gridEscuela");
@@ -293,7 +313,6 @@ document.addEventListener("DOMContentLoaded", () => {
     mostrarEjercicioActual();
   }
 
-  // Generar 3 distractores plausibles para opciones múltiples (1.º y 2.º Grado)
   function generarOpcionesMultiples(respuestaCorrecta) {
     const opciones = new Set([respuestaCorrecta]);
     const num = parseFloat(respuestaCorrecta);
@@ -322,7 +341,6 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("descEjercicio").textContent = ej.descripcion;
     document.getElementById("textoPregunta").textContent = ej.pregunta;
 
-    // Ocultar paneles y cajas previas
     document.getElementById("panelLateralIzq").classList.add("oculto");
     document.getElementById("panelLateralDer").classList.add("oculto");
     document.getElementById("cajaRetroalimentacion").classList.add("oculto");
@@ -334,7 +352,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const inputResp = document.getElementById("inputRespuesta");
     const btnComprobar = document.getElementById("btnComprobar");
 
-    // En 1.º y 2.º Grado mostramos botones táctiles grandes ideales para celular
     const usarBotones = (gradoActual === "1.º Grado" || gradoActual === "2.º Grado") && !isNaN(Number(ej.respuesta));
 
     if (usarBotones) {
@@ -400,7 +417,6 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("btnComprobar").disabled = true;
     document.getElementById("btnVerificarOpcion").disabled = true;
 
-    // Resaltar botones si estaba en modo opciones
     document.querySelectorAll(".btn-opcion").forEach((b) => {
       b.disabled = true;
       if (normalizarRespuesta(b.textContent) === respCorrectaNorm) {
@@ -473,7 +489,6 @@ document.addEventListener("DOMContentLoaded", () => {
     if (opcionElegida !== null) validarRespuesta(opcionElegida);
   });
 
-  // Pista y Procedimiento
   document.getElementById("btnVerPista").addEventListener("click", () => {
     const ej = listaEjerciciosSesion[indiceActual];
     document.getElementById("textoPistaLateral").textContent = ej.pista || "Analiza los datos paso a paso.";
@@ -505,7 +520,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.getElementById("btnSiguiente").addEventListener("click", avanzarEjercicio);
 
-  // Finalizar práctica y mostrar resumen
   function finalizarPractica() {
     clearInterval(intervaloCronometro);
     document.getElementById("progresoRelleno").style.width = "100%";
@@ -517,7 +531,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const porcentaje = Math.round((aciertos / total) * 100);
     const tiempoStr = formatearTiempo(segundosTranscurridos);
 
-    // Guardar récord si supera el anterior
     if (!recordsPorGrado[gradoActual] || porcentaje > recordsPorGrado[gradoActual]) {
       recordsPorGrado[gradoActual] = porcentaje;
       localStorage.setItem("mate_records", JSON.stringify(recordsPorGrado));
@@ -549,7 +562,6 @@ document.addEventListener("DOMContentLoaded", () => {
       banner.textContent = `Obtuviste ${porcentaje}%. Usa el botón "Repasar Errores" para reforzar los temas pendientes.`;
     }
 
-    // Reporte para docente
     const fechaHoy = new Date().toLocaleDateString("es-EC");
     const reporte = [
       `📚 REPORTE MATEMÁTICA INTERACTIVA`,
@@ -562,7 +574,6 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("textoReporteTarea").textContent = reporte;
     document.getElementById("msgCopiado").classList.add("oculto");
 
-    // Botón repasar errores
     const btnRepaso = document.getElementById("btnRepasarErrores");
     if (ejerciciosFallados.length > 0) {
       btnRepaso.textContent = `🔁 Repasar Errores (${ejerciciosFallados.length})`;
@@ -572,7 +583,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Copiar reporte al portapapeles
   document.getElementById("btnCopiarReporte").addEventListener("click", () => {
     const texto = document.getElementById("textoReporteTarea").textContent;
     navigator.clipboard.writeText(texto).then(() => {
@@ -580,7 +590,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Botones de navegación
   function volverAlMenu() {
     clearInterval(intervaloCronometro);
     document.getElementById("panelLateralIzq").classList.add("oculto");
@@ -600,7 +609,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // Modal Certificado y descarga como imagen PNG
+  // Modal Certificado y descarga PNG con QR incluido
   const modalCertificado = document.getElementById("modalCertificado");
   document.getElementById("btnAbrirCertificado").addEventListener("click", () => {
     const total = listaEjerciciosSesion.length;
@@ -618,6 +627,13 @@ document.addEventListener("DOMContentLoaded", () => {
     modalCertificado.classList.add("oculto");
   });
 
+  function exportarImagenDiploma(canvas, nombreCert) {
+    const enlace = document.createElement("a");
+    enlace.download = `Diploma_${gradoActual.replace(/\s+/g, "_")}_${nombreCert.replace(/\s+/g, "_")}.png`;
+    enlace.href = canvas.toDataURL("image/png");
+    enlace.click();
+  }
+
   document.getElementById("btnDescargarDiploma").addEventListener("click", () => {
     const nombreCert = document.getElementById("certNombreInput").value.trim() || nombreEstudiante || "Estudiante";
     const institucion = document.getElementById("certInstitucionInput").value.trim();
@@ -630,7 +646,7 @@ document.addEventListener("DOMContentLoaded", () => {
     canvas.height = 760;
     const ctx = canvas.getContext("2d");
 
-    // Fondo y marco elegante
+    // Fondo y marcos
     ctx.fillStyle = "#fffbeb";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
@@ -642,60 +658,81 @@ document.addEventListener("DOMContentLoaded", () => {
     ctx.lineWidth = 5;
     ctx.strokeRect(48, 48, canvas.width - 96, canvas.height - 96);
 
+    // Encabezado del diploma
     ctx.textAlign = "center";
     ctx.fillStyle = "#072f5f";
     ctx.font = "bold 44px Georgia, serif";
-    ctx.fillText("CERTIFICADO DE LOGRO MATEMÁTICO", canvas.width / 2, 145);
+    ctx.fillText("CERTIFICADO DE LOGRO MATEMÁTICO", canvas.width / 2, 140);
 
     ctx.fillStyle = "#d97706";
     ctx.font = "bold 22px sans-serif";
-    ctx.fillText("PLATAFORMA EDUCATIVA · MATEMÁTICA INTERACTIVA", canvas.width / 2, 190);
+    ctx.fillText("PLATAFORMA EDUCATIVA · MATEMÁTICA INTERACTIVA", canvas.width / 2, 185);
 
     ctx.fillStyle = "#334155";
     ctx.font = "24px sans-serif";
-    ctx.fillText("Se otorga el presente reconocimiento a:", canvas.width / 2, 265);
+    ctx.fillText("Se otorga el presente reconocimiento a:", canvas.width / 2, 255);
 
     ctx.fillStyle = "#1d4ed8";
     ctx.font = "bold 50px Georgia, serif";
-    ctx.fillText(nombreCert.toUpperCase(), canvas.width / 2, 335);
+    ctx.fillText(nombreCert.toUpperCase(), canvas.width / 2, 325);
 
     if (institucion) {
       ctx.fillStyle = "#475569";
       ctx.font = "italic 22px sans-serif";
-      ctx.fillText(institucion, canvas.width / 2, 380);
+      ctx.fillText(institucion, canvas.width / 2, 370);
     }
 
     ctx.fillStyle = "#0f172a";
     ctx.font = "24px sans-serif";
-    ctx.fillText(`Por completar satisfactoriamente la práctica de ${gradoActual}`, canvas.width / 2, 445);
+    ctx.fillText(`Por completar satisfactoriamente la práctica de ${gradoActual}`, canvas.width / 2, 435);
 
     ctx.fillStyle = "#15803d";
     ctx.font = "bold 30px sans-serif";
-    ctx.fillText(`Calificación obtenida: ${aciertos} de ${total} (${porcentaje}%)`, canvas.width / 2, 500);
+    ctx.fillText(`Calificación obtenida: ${aciertos} de ${total} (${porcentaje}%)`, canvas.width / 2, 490);
 
     ctx.fillStyle = "#64748b";
     ctx.font = "19px sans-serif";
-    ctx.fillText(`Emitido el ${fecha}`, canvas.width / 2, 560);
+    ctx.fillText(`Emitido el ${fecha}`, canvas.width / 2, 545);
 
-    // Firma
+    // Firma centrada
     ctx.strokeStyle = "#0f172a";
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.moveTo(390, 645);
-    ctx.lineTo(710, 645);
+    ctx.moveTo(390, 635);
+    ctx.lineTo(710, 635);
     ctx.stroke();
 
     ctx.fillStyle = "#072f5f";
     ctx.font = "bold 22px sans-serif";
-    ctx.fillText("Félix Coque", canvas.width / 2, 675);
+    ctx.fillText("Félix Coque", canvas.width / 2, 665);
     ctx.fillStyle = "#475569";
     ctx.font = "16px sans-serif";
-    ctx.fillText("Autor y Desarrollador · Matemática Interactiva", canvas.width / 2, 700);
+    ctx.fillText("Autor y Desarrollador · Matemática Interactiva", canvas.width / 2, 690);
 
-    const enlace = document.createElement("a");
-    enlace.download = `Diploma_${gradoActual.replace(/\s+/g, "_")}_${nombreCert.replace(/\s+/g, "_")}.png`;
-    enlace.href = canvas.toDataURL("image/png");
-    enlace.click();
+    // Cargar imagen QR y estamparla en la esquina inferior derecha del certificado
+    const qrImg = new Image();
+    qrImg.crossOrigin = "anonymous";
+    qrImg.onload = () => {
+      // Marco blanco para el QR
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(885, 535, 136, 158);
+      ctx.strokeStyle = "#cbd5e1";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(885, 535, 136, 158);
+
+      ctx.drawImage(qrImg, 895, 543, 116, 116);
+
+      ctx.fillStyle = "#072f5f";
+      ctx.font = "bold 12px sans-serif";
+      ctx.fillText("Escanea y practica", 953, 678);
+
+      exportarImagenDiploma(canvas, nombreCert);
+    };
+    qrImg.onerror = () => {
+      // Si no hay conexión para generar el QR externo, descarga el diploma igualmente
+      exportarImagenDiploma(canvas, nombreCert);
+    };
+    qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=${encodeURIComponent(URL_PLATAFORMA)}`;
   });
 
   // Efecto visual de chispas

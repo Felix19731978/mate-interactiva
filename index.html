@@ -147,15 +147,31 @@
     <div class="tarjeta-modal-certificado">
       <div class="barra-stats-modal" id="statsCertificadoModal"></div>
       <h2 class="titulo-modal-cert">🏆 ¡Diploma de Logro Matemático!</h2>
-      <p class="subtitulo-modal-cert">Verifica o completa los datos para descargar tu certificado oficial en imagen.</p>
+      <p class="subtitulo-modal-cert">Verifica o completa los datos para descargar tu certificado oficial con código QR.</p>
       <div class="grid-inputs-certificado">
         <input type="text" id="certNombreInput" placeholder="Nombre del Estudiante">
         <input type="text" id="certInstitucionInput" placeholder="Institución Educativa (opcional)">
       </div>
       <div class="botones-modal-certificado">
-        <button id="btnDescargarDiploma" class="btn-cert-verde" type="button">⬇️ Descargar Diploma</button>
+        <button id="btnDescargarDiploma" class="btn-cert-verde" type="button">⬇️ Descargar Diploma con QR</button>
         <button id="btnCerrarCertificado" class="btn-cert-rojo" type="button">✕ Cerrar</button>
       </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: Código QR para compartir la app -->
+  <div id="modalQR" class="modal-overlay oculto">
+    <div class="tarjeta-modal-nombre">
+      <div class="icono-modal">📲</div>
+      <h2>Comparte Matemática Interactiva</h2>
+      <p>Escanea este código QR con la cámara de cualquier celular para abrir la plataforma al instante.</p>
+      <div style="background:#ffffff; padding:12px; border-radius:14px; display:inline-block; margin:10px 0 14px; border:2px solid #cbd5e1;">
+        <img id="imgCodigoQR" src="" alt="Código QR de la plataforma" width="210" height="210" style="display:block;">
+      </div>
+      <p style="font-size:0.82rem; color:#475569; margin-bottom:14px; word-break:break-all;">
+        https://felix19731978.github.io/mate-interactiva/
+      </p>
+      <button id="btnCerrarQR" class="btn-principal btn-modal" type="button">Cerrar ✓</button>
     </div>
   </div>
 
@@ -200,9 +216,10 @@
       <!-- Panel de usuario y modos -->
       <div class="panel-usuario-top">
         <div class="fila-saludo">
-          <div>
-            👋 Hola, <strong id="nombreEstudianteMostrar">Estudiante</strong>
+          <div style="color:#0f172a; font-weight:600; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+            <span>👋 Hola, <strong id="nombreEstudianteMostrar" style="color:#072f5f; text-decoration:underline;">Estudiante</strong></span>
             <button id="btnCambiarNombre" class="btn-cambiar-nombre" type="button">✏️ Cambiar</button>
+            <button id="btnAbrirQR" class="btn-cambiar-nombre" type="button">📲 Compartir QR</button>
           </div>
 
           <div class="stats-estudiante">
@@ -318,7 +335,7 @@
             ¡Excelente esfuerzo! Sigue practicando para dominar cada tema.
           </div>
 
-          <!-- Reporte copiables para enviar al docente (Modo Tarea) -->
+          <!-- Reporte copiable para enviar al docente (Modo Tarea) -->
           <div id="cajaReporteTarea" class="caja-codigo-tarea">
             <h4>📋 Reporte de Resultados (Para enviar al docente)</h4>
             <div id="textoReporteTarea" class="texto-reporte-tarea"></div>
@@ -328,6 +345,7 @@
 
           <div class="botones-resumen">
             <button id="btnAbrirCertificado" class="btn-diploma" type="button">🏆 Obtener Diploma</button>
+            <button id="btnQRResumen" class="btn-secundario" type="button">📲 Compartir QR</button>
             <button id="btnRepasarErrores" class="btn-repaso-errores oculto" type="button">🔁 Repasar Errores</button>
             <button id="btnRepetirAula" class="btn-principal" type="button">🔄 Practicar de Nuevo</button>
             <button id="btnVolverInicioResumen" class="btn-secundario" type="button">🏠 Elegir Otro Grado</button>
