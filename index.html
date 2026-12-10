@@ -564,6 +564,11 @@
       inputNombreEstudiante.classList.remove("input-alerta");
       aplicarNombreEstudiante(val);
       iniciarMusicaFondo();
+      if (typeof accionPendienteTrasNombre === "function") {
+        const fn = accionPendienteTrasNombre;
+        accionPendienteTrasNombre = null;
+        fn();
+      }
     };
 
     inputNombreEstudiante.addEventListener("keydown", (e) => {
@@ -887,6 +892,13 @@
           `;
           btn.onclick = () => {
             iniciarMusicaFondo();
+            if (!nombreEstudiante || !nombreEstudiante.trim()) {
+              accionPendienteTrasNombre = () => {
+                iniciarAula(aula.clave, aula.etiqueta, grupo.subnivel, grupo.esEscuela, false, false);
+              };
+              exigirNombreEstudiante();
+              return;
+            }
             iniciarAula(aula.clave, aula.etiqueta, grupo.subnivel, grupo.esEscuela, false, false);
           };
           contenedor.appendChild(btn);
@@ -957,7 +969,19 @@
       return arr;
     }
 
+    function exigirNombreEstudiante() {
+      if (!nombreEstudiante || !nombreEstudiante.trim()) {
+        inputNombreEstudiante.value = "";
+        modalNombre.classList.remove("oculto");
+        inputNombreEstudiante.classList.add("input-alerta");
+        setTimeout(() => inputNombreEstudiante.focus(), 100);
+        return false;
+      }
+      return true;
+    }
+
     function iniciarAula(claveAula, etiquetaAula, subnivel, nivelEscuela, soloErrores = false, avanzarBloque = false) {
+      if (!exigirNombreEstudiante()) return;
       cancelarAvanceAutomatico();
       claveAulaActual = claveAula;
       etiquetaAulaActual = etiquetaAula;
@@ -1134,6 +1158,7 @@
     }
 
     function verificarRespuesta() {
+      if (!exigirNombreEstudiante()) return;
       if (respondida) return;
       const ej = rondaActual[indiceActual];
       const esOpcionMultiple = gradosOpcionMultiple.includes(claveAulaActual);
@@ -1296,22 +1321,8 @@
       modalAvisoFinal.classList.add("oculto");
     };
 
-    function cerrarModalNombreSinGuardar() {
-      modalNombre.classList.add("oculto");
-      if (!nombreEstudiante) {
-        displayNombreEstudiante.textContent = "Estudiante";
-      }
-    }
-
-    modalNombre.addEventListener("click", (e) => {
-      if (e.target === modalNombre) cerrarModalNombreSinGuardar();
-    });
-
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
-        if (!modalNombre.classList.contains("oculto")) {
-          cerrarModalNombreSinGuardar();
-        }
         if (!modalReglasOro.classList.contains("oculto")) {
           cerrarReglasOro();
         }
@@ -1570,8 +1581,12 @@
       setTimeout(() => inputNombreEstudiante.focus(), 150);
     }
 
+    let accionPendienteTrasNombre = null;
+
     document.getElementById("btnNuevoIntento").onclick = () => {
-      iniciarAula(claveAulaActual, etiquetaAulaActual, subnivelActual, esEscuela, false, true);
+      accionPendienteTrasNombre = () => {
+        iniciarAula(claveAulaActual, etiquetaAulaActual, subnivelActual, esEscuela, false, true);
+      };
       reiniciarNombreEstudiante();
     };
 
