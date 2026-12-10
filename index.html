@@ -27,6 +27,9 @@
       <button id="btnComenzarAventura" class="btn-principal btn-modal">
         🚀 ¡Comenzar a practicar!
       </button>
+      <button type="button" id="btnVolverInicioModalNombre" class="btn-secundario btn-modal" style="margin-top: 10px; width: 100%;">
+        🏫 Elegir otra aula / Página principal
+      </button>
     </div>
   </div>
 
@@ -1321,8 +1324,27 @@
       modalAvisoFinal.classList.add("oculto");
     };
 
+    function volverPaginaPrincipalSinNombre() {
+      accionPendienteTrasNombre = null;
+      cancelarAvanceAutomatico();
+      detenerCronometro();
+      limpiarCelebracion();
+      ocultarTarjetasLaterales();
+      modalNombre.classList.add("oculto");
+      panelPractica.classList.add("oculto");
+      panelSeleccion.classList.remove("oculto");
+      if (!nombreEstudiante || !nombreEstudiante.trim()) {
+        displayNombreEstudiante.textContent = "Estudiante";
+      }
+    }
+
+    document.getElementById("btnVolverInicioModalNombre").onclick = volverPaginaPrincipalSinNombre;
+
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
+        if (!modalNombre.classList.contains("oculto")) {
+          volverPaginaPrincipalSinNombre();
+        }
         if (!modalReglasOro.classList.contains("oculto")) {
           cerrarReglasOro();
         }
